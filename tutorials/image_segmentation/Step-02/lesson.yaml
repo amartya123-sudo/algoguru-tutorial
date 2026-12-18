@@ -1,0 +1,40 @@
+id: lesson02
+
+title: Binary Masks & Pixel Labeling
+
+difficulty: Intermediate
+
+estimated_time: 5
+
+objective: >
+  Create a synthetic image and a corresponding binary segmentation mask with 0 for background and 1 for foreground.
+
+concept: |
+  In semantic segmentation, the target is a mask matrix of the exact same height and width as the image:
+
+    • Every pixel has a label (0 = background, 1 = foreground target).
+
+    • Unlike classification (one label per image) or detection (bounding boxes), segmentation labels every individual pixel.
+
+    • Binary masks are represented as uint8 or float32 matrices with values in {0, 1}.
+
+instructions:
+  - Create variable 'image' as a uint8 numpy array of shape (128, 128, 3) using np.random.randint
+  - Create variable 'mask' as a uint8 zeros array of shape (128, 128)
+  - Set a region mask[30:90, 30:90] = 1 (representing a square lesion or object)
+  - Store the number of unique classes in variable 'num_classes' using len(np.unique(mask))
+  - Calculate 'foreground_pixels' as the sum of pixels where mask == 1
+  - Calculate 'background_pixels' as the sum of pixels where mask == 0
+
+hint: |
+  image = np.random.randint(0, 256, (128, 128, 3), dtype=np.uint8)
+  mask = np.zeros((128, 128), dtype=np.uint8)
+  mask[30:90, 30:90] = 1
+  num_classes = len(np.unique(mask))
+  foreground_pixels = int(np.sum(mask == 1))
+  background_pixels = int(np.sum(mask == 0))
+
+success_message: >
+  Great! Binary segmentation mask created and verified.
+
+next_lesson: lesson03

@@ -1,0 +1,34 @@
+id: lesson11
+
+title: Evaluate and Run Inference with Fine-Tuned Model
+
+difficulty: Intermediate
+
+estimated_time: 10
+
+objective: >
+  Compute evaluation metrics on the test split and create an inference pipeline.
+
+concept: |
+  Validating model performance after training is essential:
+
+    • trainer.evaluate() computes loss and evaluation metrics on unseen test data.
+
+    • pipeline('text-classification', model=model, tokenizer=tokenizer) bundles the fine-tuned model for seamless production inference.
+
+instructions:
+  - Evaluate the model using trainer.evaluate() and store in variable eval_results
+  - Print eval_results
+  - Create a text-classification pipeline with model and tokenizer into variable analyzer
+  - Predict sentiment for 'This is the best experience I have ever had!' into variable prediction
+  - Print prediction
+
+hint: |
+  eval_results = trainer.evaluate()
+  analyzer = pipeline("text-classification", model=model, tokenizer=tokenizer)
+  prediction = analyzer("This is the best experience I have ever had!")
+
+success_message: >
+  Awesome! Model evaluated and inference pipeline verified.
+
+next_lesson: lesson12

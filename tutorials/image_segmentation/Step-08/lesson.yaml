@@ -1,0 +1,46 @@
+id: lesson08
+
+title: Dice Coefficient & Combined Loss
+
+difficulty: Intermediate
+
+estimated_time: 6
+
+objective: >
+  Implement the Dice similarity coefficient, Dice loss, and combined BCE + Dice loss function.
+
+concept: |
+  Medical segmentation suffers from extreme class imbalance (e.g. tumor is 1% of pixels):
+
+    • Binary Cross Entropy (BCE) alone biases the model toward predicting background everywhere.
+
+    • Dice Coefficient: 2 * |A ∩ B| / (|A| + |B|), measuring region overlap directly.
+
+    • Dice Loss: 1 - Dice Coefficient.
+
+    • BCE + Dice Loss combines smooth pixel-level gradient propagation with regional overlap optimization.
+
+instructions:
+  - Implement function dice_coefficient(pred, target, smooth=1e-6)
+  - Implement function dice_loss(pred, target, smooth=1e-6)
+  - Implement function bce_dice_loss(pred, target) using nn.BCEWithLogitsLoss() + dice_loss
+  - Test the loss on dummy predictions pred and target, storing in 'loss_val' and 'dice_val'
+
+hint: |
+  def dice_coefficient(pred, target, smooth=1e-6):
+      pred_flat = torch.sigmoid(pred).view(-1)
+      target_flat = target.view(-1)
+      intersection = (pred_flat * target_flat).sum()
+      return (2.0 * intersection + smooth) / (pred_flat.sum() + target_flat.sum() + smooth)
+
+  def dice_loss(pred, target, smooth=1e-6):
+      return 1.0 - dice_coefficient(pred, target, smooth)
+
+  bce_fn = nn.BCEWithLogitsLoss()
+  def bce_dice_loss(pred, target):
+      return bce_fn(pred, target) + dice_loss(pred, target)
+
+success_message: >
+  Awesome! Dice coefficient and combined loss function implemented.
+
+next_lesson: lesson09

@@ -1,0 +1,33 @@
+id: lesson10
+
+title: Prepare a Custom Dataset
+
+difficulty: Intermediate
+
+estimated_time: 12
+
+objective: >
+  Convert pixel bounding box coordinates into normalized YOLO annotation format.
+
+concept: |
+  YOLO annotation format uses text files with one line per object:
+
+    • Syntax: class_id center_x center_y width height
+    • Coordinates are normalized relative to image width and height (values between 0.0 and 1.0).
+    • center_x = (x1 + x2) / (2 * image_width)
+    • width = (x2 - x1) / image_width
+
+instructions:
+  - Compute normalized center_x and center_y
+  - Compute normalized width and height
+  - Format the annotation string as: class_id center_x center_y width height
+  - Print the annotation string
+
+hint: |
+  center_x = ((bbox[0] + bbox[2]) / 2) / image_width
+  width = (bbox[2] - bbox[0]) / image_width
+
+success_message: >
+  Great! YOLO annotation generated correctly.
+
+next_lesson: lesson11

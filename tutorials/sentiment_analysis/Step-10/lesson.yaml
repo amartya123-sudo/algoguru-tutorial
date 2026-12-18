@@ -1,0 +1,29 @@
+id: lesson10
+
+title: Fine-Tune DistilBERT on Custom Data
+
+difficulty: Intermediate
+
+estimated_time: 12
+
+objective: >
+  Execute model fine-tuning using trainer.train().
+
+concept: |
+  Fine-tuning updates pretrained attention weights to specialize in sentiment classification:
+
+    • Calling trainer.train() executes the optimization loop over the training dataset.
+
+    • Gradients are backpropagated, learning rate schedules applied, and loss metrics tracked.
+
+instructions:
+  - Call trainer.train() and store the return value in variable train_result
+  - Print 'Fine-tuning completed!'
+
+hint: |
+  train_result = trainer.train()
+
+success_message: >
+  Excellent! Model fine-tuned successfully.
+
+next_lesson: lesson11

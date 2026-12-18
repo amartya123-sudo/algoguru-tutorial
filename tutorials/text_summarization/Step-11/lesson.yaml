@@ -1,0 +1,38 @@
+id: lesson11
+
+title: Execute Fine-Tuning & Evaluation
+
+difficulty: Intermediate
+
+estimated_time: 6
+
+objective: >
+  Execute model training with trainer.train(), run evaluation with trainer.evaluate(), and generate a summary on test input.
+
+concept: |
+  Executing fine-tuning adapts T5's pre-trained representations to domain data:
+
+    • trainer.train(): Performs forward-backward passes, updates cross-attention weights, and logs training loss.
+
+    • trainer.evaluate(): Measures cross-entropy loss and metrics on holdout test set.
+
+    • In-the-loop inference: Test fine-tuned model immediately with model.generate().
+
+instructions:
+  - Execute training into variable 'train_result' using trainer.train()
+  - Evaluate model into variable 'eval_results' using trainer.evaluate()
+  - Tokenize 'test_article' and generate output tokens into 'gen_ids'
+  - Decode tokens into variable 'generated_summary' using tokenizer.decode(gen_ids[0], skip_special_tokens=True)
+
+hint: |
+  train_result = trainer.train()
+  eval_results = trainer.evaluate()
+
+  test_inputs = tokenizer(test_article, return_tensors="pt", max_length=128, truncation=True)
+  gen_ids = model.generate(test_inputs["input_ids"], max_length=32)
+  generated_summary = tokenizer.decode(gen_ids[0], skip_special_tokens=True)
+
+success_message: >
+  Awesome! Model fine-tuned, evaluated, and verified.
+
+next_lesson: lesson12

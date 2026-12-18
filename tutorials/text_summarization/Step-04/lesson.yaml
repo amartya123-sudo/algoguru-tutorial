@@ -1,0 +1,36 @@
+id: lesson04
+
+title: Greedy Text Generation
+
+difficulty: Intermediate
+
+estimated_time: 6
+
+objective: >
+  Pass tokenized input into model.generate() with greedy decoding to generate an abstractive summary.
+
+concept: |
+  In auto-regressive generation, the model predicts one token at a time:
+
+    • Greedy Decoding selects the single highest-probability token at each step (num_beams=1, do_sample=False).
+
+    • model.generate() manages the auto-regressive loop, passing previous output tokens back into decoder.
+
+    • Generation stops when the End-Of-Sequence (</s>) token is predicted or max_length is reached.
+
+instructions:
+  - Tokenize input_text with return_tensors="pt", max_length=256, truncation=True into 'inputs'
+  - Call model.generate(inputs["input_ids"], max_length=50, num_beams=1, do_sample=False) into 'output_ids'
+  - Decode output_ids[0] with skip_special_tokens=True into variable 'summary'
+  - Store generated token count in 'num_output_tokens' using output_ids.shape[1]
+
+hint: |
+  inputs = tokenizer(input_text, return_tensors="pt", max_length=256, truncation=True)
+  output_ids = model.generate(inputs["input_ids"], max_length=50, num_beams=1, do_sample=False)
+  summary = tokenizer.decode(output_ids[0], skip_special_tokens=True)
+  num_output_tokens = output_ids.shape[1]
+
+success_message: >
+  Superb! Text generated using greedy decoding.
+
+next_lesson: lesson05

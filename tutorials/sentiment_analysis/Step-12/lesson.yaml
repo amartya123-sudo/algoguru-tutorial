@@ -1,0 +1,35 @@
+id: lesson12
+
+title: Capstone: Complete Sentiment Analysis Pipeline
+
+difficulty: Advanced
+
+estimated_time: 30
+
+objective: >
+  Construct an end-to-end NLP workflow from tokenization and dataset mapping to model evaluation and inference.
+
+concept: |
+  Congratulations! In this capstone, you integrate all concepts learned:
+
+    • Tokenize text inputs with AutoTokenizer.
+
+    • Load and inspect dataset samples.
+
+    • Perform manual inference with logits, softmax, and argmax.
+
+    • Map class predictions to human-readable sentiment categories.
+
+    • Build an evaluation and prediction pipeline.
+
+instructions:
+  - Complete each numbered TODO in starter.py
+  - Verify tokenization, inference, label mapping, and batch prediction
+
+hint: |
+  Review lessons 02 through 06 for step-by-step implementations.
+
+success_message: >
+  Congratulations! You completed the Sentiment Analysis project.
+
+next_lesson: null

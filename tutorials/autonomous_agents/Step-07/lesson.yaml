@@ -1,0 +1,8 @@
+title: "Error-as-Observation Self-Correction"
+objective: "Catch JSON parsing and tool execution errors inside the agent loop and feed actionable ToolError observations back to the LLM so it can recover."
+concept: "Crashing on the first bad tool call makes agents brittle. Treating exceptions as structured observations lets the LLM inspect what went wrong and repair its next tool call."
+instructions:
+  - "Wrap JSON action parsing and tool execution inside a try/except block."
+  - "When an error occurs, record {'step': ..., 'tool': ..., 'error': str(err), 'is_error': True} in state['observations']."
+  - "Append 'ToolError: <err>. Fix your JSON or arguments and try again.' to state['messages'] and continue the loop."
+hint: "Only terminate if max_steps is reached; do not re-raise parse or tool ValueErrors inside the loop."

@@ -1,0 +1,36 @@
+id: lesson06
+
+title: Instant Summarization with Pipeline
+
+difficulty: Intermediate
+
+estimated_time: 4
+
+objective: >
+  Use HuggingFace's pipeline('summarization') for concise, production-grade text summarization.
+
+concept: |
+  The HuggingFace pipeline abstracts tokenizer and model into a single call:
+
+    • pipeline("summarization", model="t5-small") handles prompt prefixing, tokenization, generation, and decoding.
+
+    • min_length and max_length enforce length constraints on the summary.
+
+    • Returns a list of dicts: [{'summary_text': '...'}]
+
+instructions:
+  - Create variable 'summarizer' using pipeline("summarization", model="t5-small", tokenizer="t5-small")
+  - Run summarizer on 'article' with max_length=40, min_length=10, do_sample=False into 'result'
+  - Extract the summary string into variable 'summary_text'
+
+hint: |
+  from transformers import pipeline
+
+  summarizer = pipeline("summarization", model="t5-small", tokenizer="t5-small")
+  result = summarizer(article, max_length=40, min_length=10, do_sample=False)
+  summary_text = result[0]["summary_text"]
+
+success_message: >
+  Awesome! Pipeline summarization executed successfully.
+
+next_lesson: lesson07

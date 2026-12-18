@@ -19,6 +19,12 @@ services:
     ports:
       - "8000:8000"
 
+    volumes:
+      - ./app:/app/app
+
+    environment:
+      - REDIS_HOST=redis
+
     depends_on:
       - redis
 
@@ -30,6 +36,12 @@ services:
       - app.workers.execution
 
     restart: unless-stopped
+
+    volumes:
+      - ./app:/app/app
+
+    environment:
+      - REDIS_HOST=redis
 
     depends_on:
       - redis

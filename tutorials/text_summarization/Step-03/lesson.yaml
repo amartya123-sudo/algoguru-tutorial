@@ -1,0 +1,43 @@
+id: lesson03
+
+title: Tokenize Text with Task Prefix
+
+difficulty: Intermediate
+
+estimated_time: 5
+
+objective: >
+  Tokenize text prepended with T5 task prefix 'summarize: ' and decode tokens back into text.
+
+concept: |
+  T5 uses task-specific natural language prefixes to trigger specific capabilities:
+
+    • Prefix 'summarize: ' directs T5 to generate an abstractive summary.
+
+    • Prefix 'translate English to German: ' triggers machine translation.
+
+    • Tokenization returns 'input_ids' (integer token IDs) and 'attention_mask' (1 for real tokens, 0 for padding).
+
+    • decode() maps token IDs back into human-readable strings.
+
+instructions:
+  - Load 'tokenizer' using AutoTokenizer.from_pretrained("t5-small")
+  - Set text = "summarize: The quick brown fox jumps over the lazy dog. It was a beautiful day in the park."
+  - Encode text with return_tensors="pt", max_length=128, truncation=True into variable 'encoding'
+  - Extract 'input_ids' and 'attention_mask'
+  - Store token count in 'num_tokens' using input_ids.shape[1]
+  - Decode input_ids[0] into variable 'decoded' with skip_special_tokens=True
+
+hint: |
+  tokenizer = AutoTokenizer.from_pretrained("t5-small")
+  text = "summarize: The quick brown fox jumps over the lazy dog. It was a beautiful day in the park."
+  encoding = tokenizer(text, return_tensors="pt", max_length=128, truncation=True)
+  input_ids = encoding["input_ids"]
+  attention_mask = encoding["attention_mask"]
+  num_tokens = input_ids.shape[1]
+  decoded = tokenizer.decode(input_ids[0], skip_special_tokens=True)
+
+success_message: >
+  Awesome! Text tokenized and decoded with T5 task prefix.
+
+next_lesson: lesson04

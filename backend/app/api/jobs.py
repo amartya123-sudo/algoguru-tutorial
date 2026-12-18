@@ -1,3 +1,4 @@
+import os
 from fastapi import APIRouter, HTTPException
 
 from redis import Redis
@@ -6,8 +7,8 @@ from rq.job import Job
 router = APIRouter()
 
 redis = Redis(
-    host="redis",
-    port=6379,
+    host=os.getenv("REDIS_HOST", "localhost"),
+    port=int(os.getenv("REDIS_PORT", 6379)),
 )
 
 

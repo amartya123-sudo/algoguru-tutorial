@@ -1,0 +1,17 @@
+title: Sentiment Analysis with HuggingFace
+
+description: Learn to classify text sentiment using HuggingFace Transformers, tokenizers, and the Trainer API.
+
+lessons:
+  - lesson01
+  - lesson02
+  - lesson03
+  - lesson04
+  - lesson05
+  - lesson06
+  - lesson07
+  - lesson08
+  - lesson09
+  - lesson10
+  - lesson11
+  - lesson12

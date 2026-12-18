@@ -1,0 +1,41 @@
+id: lesson11
+
+title: Extract & Compare Predictions
+
+difficulty: Intermediate
+
+estimated_time: 5
+
+objective: >
+  Run inference on validation samples and prepare input image, ground truth mask, and predicted mask arrays for display.
+
+concept: |
+  Visual inspection is vital for verifying segmentation quality:
+
+    • Image tensor (C, H, W) is permuted to (H, W, C) numpy array for rendering.
+
+    • Sigmoid + threshold produces binary numpy mask (H, W).
+
+    • Visual overlays reveal boundary precision and false positives.
+
+instructions:
+  - Set model.eval() and take first sample from val_loader
+  - With torch.no_grad(), compute pred_logits = model(sample_img[:1])
+  - Threshold probabilities at 0.5 into variable 'pred_mask'
+  - Prepare 'input_display' as a numpy array with shape (H, W, C)
+  - Prepare 'gt_display' and 'pred_display' as 2D numpy arrays with shape (H, W)
+
+hint: |
+  model.eval()
+  sample_img, sample_mask = next(iter(val_loader))
+  with torch.no_grad():
+      pred_logits = model(sample_img[:1])
+  pred_mask = (torch.sigmoid(pred_logits) > 0.5).float()
+  input_display = sample_img[0].permute(1, 2, 0).numpy()
+  gt_display = sample_mask[0, 0].numpy()
+  pred_display = pred_mask[0, 0].numpy()
+
+success_message: >
+  Excellent! Predictions prepared for visualization.
+
+next_lesson: lesson12

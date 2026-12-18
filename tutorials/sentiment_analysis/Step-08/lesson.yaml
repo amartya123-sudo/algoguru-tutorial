@@ -1,0 +1,37 @@
+id: lesson08
+
+title: Tokenize an Entire Dataset with Map
+
+difficulty: Intermediate
+
+estimated_time: 10
+
+objective: >
+  Apply batch tokenization across dataset splits using dataset.map().
+
+concept: |
+  Before training, all texts must be uniformly tokenized and padded:
+
+    • dataset.map(tokenize_fn, batched=True) processes thousands of rows concurrently in batches.
+
+    • truncation=True cuts texts exceeding the maximum token limit.
+
+    • padding='max_length' aligns sequence lengths with padding tokens.
+
+    • select(range(N)) extracts manageable subsets for quick training and validation.
+
+instructions:
+  - Define tokenize_function(examples) returning tokenizer(examples['text'], truncation=True, padding='max_length', max_length=128)
+  - Map tokenize_function across dataset into tokenized_dataset with batched=True
+  - Select the first 500 samples of 'train' into small_train
+  - Select the first 100 samples of 'test' into small_test
+
+hint: |
+  def tokenize_function(examples):
+      return tokenizer(examples["text"], truncation=True, padding="max_length", max_length=128)
+  tokenized_dataset = dataset.map(tokenize_function, batched=True)
+
+success_message: >
+  Excellent! Dataset tokenized and sub-sampled successfully.
+
+next_lesson: lesson09

@@ -1,0 +1,464 @@
+{
+  "schema_version": "1.0",
+  "domain": "symbolic_arithmetic_reasoning",
+  "operators": [
+    "+",
+    "-",
+    "*",
+    "//"
+  ],
+  "problems": [
+    {
+      "pool": [
+        3,
+        3,
+        10
+      ],
+      "target": 21,
+      "optimal_depth": 2,
+      "max_depth": 2,
+      "difficulty": "easy",
+      "optimal_trace": [
+        "10 - 3 = 7",
+        "3 * 7 = 21"
+      ],
+      "greedy_solvable": false,
+      "problem_id": "ttc-01"
+    },
+    {
+      "pool": [
+        2,
+        10,
+        12
+      ],
+      "target": 122,
+      "optimal_depth": 2,
+      "max_depth": 2,
+      "difficulty": "easy",
+      "optimal_trace": [
+        "10 * 12 = 120",
+        "2 + 120 = 122"
+      ],
+      "greedy_solvable": true,
+      "problem_id": "ttc-02"
+    },
+    {
+      "pool": [
+        2,
+        2,
+        9
+      ],
+      "target": 36,
+      "optimal_depth": 2,
+      "max_depth": 2,
+      "difficulty": "easy",
+      "optimal_trace": [
+        "2 + 2 = 4",
+        "4 * 9 = 36"
+      ],
+      "greedy_solvable": true,
+      "problem_id": "ttc-03"
+    },
+    {
+      "pool": [
+        5,
+        6,
+        10
+      ],
+      "target": 56,
+      "optimal_depth": 2,
+      "max_depth": 2,
+      "difficulty": "easy",
+      "optimal_trace": [
+        "5 * 10 = 50",
+        "6 + 50 = 56"
+      ],
+      "greedy_solvable": false,
+      "problem_id": "ttc-04"
+    },
+    {
+      "pool": [
+        3,
+        10,
+        12
+      ],
+      "target": 90,
+      "optimal_depth": 2,
+      "max_depth": 2,
+      "difficulty": "easy",
+      "optimal_trace": [
+        "12 - 3 = 9",
+        "9 * 10 = 90"
+      ],
+      "greedy_solvable": false,
+      "problem_id": "ttc-05"
+    },
+    {
+      "pool": [
+        2,
+        6,
+        12
+      ],
+      "target": 16,
+      "optimal_depth": 2,
+      "max_depth": 2,
+      "difficulty": "easy",
+      "optimal_trace": [
+        "6 - 2 = 4",
+        "4 + 12 = 16"
+      ],
+      "greedy_solvable": true,
+      "problem_id": "ttc-06"
+    },
+    {
+      "pool": [
+        2,
+        4,
+        6
+      ],
+      "target": 36,
+      "optimal_depth": 2,
+      "max_depth": 2,
+      "difficulty": "easy",
+      "optimal_trace": [
+        "2 + 4 = 6",
+        "6 * 6 = 36"
+      ],
+      "greedy_solvable": false,
+      "problem_id": "ttc-07"
+    },
+    {
+      "pool": [
+        3,
+        9,
+        12
+      ],
+      "target": 63,
+      "optimal_depth": 2,
+      "max_depth": 2,
+      "difficulty": "easy",
+      "optimal_trace": [
+        "9 + 12 = 21",
+        "3 * 21 = 63"
+      ],
+      "greedy_solvable": false,
+      "problem_id": "ttc-08"
+    },
+    {
+      "pool": [
+        5,
+        7,
+        12,
+        12
+      ],
+      "target": 11,
+      "optimal_depth": 3,
+      "max_depth": 3,
+      "difficulty": "medium",
+      "optimal_trace": [
+        "5 + 7 = 12",
+        "12 // 12 = 1",
+        "12 - 1 = 11"
+      ],
+      "greedy_solvable": false,
+      "problem_id": "ttc-09"
+    },
+    {
+      "pool": [
+        3,
+        3,
+        4,
+        12
+      ],
+      "target": 37,
+      "optimal_depth": 3,
+      "max_depth": 3,
+      "difficulty": "medium",
+      "optimal_trace": [
+        "3 * 12 = 36",
+        "4 - 3 = 1",
+        "1 + 36 = 37"
+      ],
+      "greedy_solvable": true,
+      "problem_id": "ttc-10"
+    },
+    {
+      "pool": [
+        6,
+        8,
+        9,
+        10
+      ],
+      "target": 45,
+      "optimal_depth": 3,
+      "max_depth": 3,
+      "difficulty": "medium",
+      "optimal_trace": [
+        "8 - 6 = 2",
+        "9 * 10 = 90",
+        "90 // 2 = 45"
+      ],
+      "greedy_solvable": false,
+      "problem_id": "ttc-11"
+    },
+    {
+      "pool": [
+        4,
+        5,
+        6,
+        9
+      ],
+      "target": 17,
+      "optimal_depth": 3,
+      "max_depth": 3,
+      "difficulty": "medium",
+      "optimal_trace": [
+        "4 * 5 = 20",
+        "6 + 20 = 26",
+        "26 - 9 = 17"
+      ],
+      "greedy_solvable": false,
+      "problem_id": "ttc-12"
+    },
+    {
+      "pool": [
+        2,
+        3,
+        5,
+        8
+      ],
+      "target": 32,
+      "optimal_depth": 3,
+      "max_depth": 3,
+      "difficulty": "medium",
+      "optimal_trace": [
+        "2 + 5 = 7",
+        "7 - 3 = 4",
+        "4 * 8 = 32"
+      ],
+      "greedy_solvable": false,
+      "problem_id": "ttc-13"
+    },
+    {
+      "pool": [
+        5,
+        6,
+        7,
+        12
+      ],
+      "target": 36,
+      "optimal_depth": 3,
+      "max_depth": 3,
+      "difficulty": "medium",
+      "optimal_trace": [
+        "6 + 12 = 18",
+        "7 - 5 = 2",
+        "2 * 18 = 36"
+      ],
+      "greedy_solvable": false,
+      "problem_id": "ttc-14"
+    },
+    {
+      "pool": [
+        2,
+        3,
+        3,
+        8
+      ],
+      "target": 120,
+      "optimal_depth": 3,
+      "max_depth": 3,
+      "difficulty": "medium",
+      "optimal_trace": [
+        "2 + 3 = 5",
+        "3 * 5 = 15",
+        "8 * 15 = 120"
+      ],
+      "greedy_solvable": false,
+      "problem_id": "ttc-15"
+    },
+    {
+      "pool": [
+        6,
+        7,
+        10,
+        12
+      ],
+      "target": 119,
+      "optimal_depth": 3,
+      "max_depth": 3,
+      "difficulty": "medium",
+      "optimal_trace": [
+        "7 - 6 = 1",
+        "10 * 12 = 120",
+        "120 - 1 = 119"
+      ],
+      "greedy_solvable": true,
+      "problem_id": "ttc-16"
+    },
+    {
+      "pool": [
+        5,
+        5,
+        9,
+        12
+      ],
+      "target": 58,
+      "optimal_depth": 3,
+      "max_depth": 3,
+      "difficulty": "medium",
+      "optimal_trace": [
+        "5 + 9 = 14",
+        "5 * 14 = 70",
+        "70 - 12 = 58"
+      ],
+      "greedy_solvable": false,
+      "problem_id": "ttc-17"
+    },
+    {
+      "pool": [
+        4,
+        12,
+        12,
+        12
+      ],
+      "target": 49,
+      "optimal_depth": 3,
+      "max_depth": 3,
+      "difficulty": "medium",
+      "optimal_trace": [
+        "4 * 12 = 48",
+        "12 // 12 = 1",
+        "1 + 48 = 49"
+      ],
+      "greedy_solvable": true,
+      "problem_id": "ttc-18"
+    },
+    {
+      "pool": [
+        6,
+        7,
+        12,
+        12,
+        12
+      ],
+      "target": 55,
+      "optimal_depth": 4,
+      "max_depth": 4,
+      "difficulty": "hard",
+      "optimal_trace": [
+        "6 * 7 = 42",
+        "12 // 12 = 1",
+        "1 + 12 = 13",
+        "13 + 42 = 55"
+      ],
+      "greedy_solvable": true,
+      "problem_id": "ttc-19"
+    },
+    {
+      "pool": [
+        8,
+        9,
+        10,
+        10,
+        10
+      ],
+      "target": 69,
+      "optimal_depth": 4,
+      "max_depth": 4,
+      "difficulty": "hard",
+      "optimal_trace": [
+        "8 * 10 = 80",
+        "9 + 80 = 89",
+        "10 + 10 = 20",
+        "89 - 20 = 69"
+      ],
+      "greedy_solvable": false,
+      "problem_id": "ttc-20"
+    },
+    {
+      "pool": [
+        2,
+        2,
+        2,
+        8,
+        12
+      ],
+      "target": 54,
+      "optimal_depth": 4,
+      "max_depth": 4,
+      "difficulty": "hard",
+      "optimal_trace": [
+        "2 + 2 = 4",
+        "4 * 12 = 48",
+        "8 - 2 = 6",
+        "6 + 48 = 54"
+      ],
+      "greedy_solvable": true,
+      "problem_id": "ttc-21"
+    },
+    {
+      "pool": [
+        3,
+        5,
+        5,
+        7,
+        8
+      ],
+      "target": 138,
+      "optimal_depth": 4,
+      "max_depth": 4,
+      "difficulty": "hard",
+      "optimal_trace": [
+        "3 * 7 = 21",
+        "5 + 21 = 26",
+        "5 * 26 = 130",
+        "8 + 130 = 138"
+      ],
+      "greedy_solvable": false,
+      "problem_id": "ttc-22"
+    },
+    {
+      "pool": [
+        3,
+        6,
+        8,
+        8,
+        8
+      ],
+      "target": 33,
+      "optimal_depth": 4,
+      "max_depth": 4,
+      "difficulty": "hard",
+      "optimal_trace": [
+        "3 + 6 = 9",
+        "8 + 8 = 16",
+        "8 + 9 = 17",
+        "16 + 17 = 33"
+      ],
+      "greedy_solvable": false,
+      "problem_id": "ttc-23"
+    },
+    {
+      "pool": [
+        5,
+        9,
+        9,
+        12,
+        12
+      ],
+      "target": 100,
+      "optimal_depth": 4,
+      "max_depth": 4,
+      "difficulty": "hard",
+      "optimal_trace": [
+        "5 + 12 = 17",
+        "9 * 12 = 108",
+        "9 + 108 = 117",
+        "117 - 17 = 100"
+      ],
+      "greedy_solvable": false,
+      "problem_id": "ttc-24"
+    }
+  ]
+}

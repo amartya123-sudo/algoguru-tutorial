@@ -1,0 +1,31 @@
+id: lesson06
+
+title: Filter Detections by Confidence
+
+difficulty: Intermediate
+
+estimated_time: 8
+
+objective: >
+  Discard low-confidence detections using boolean masking.
+
+concept: |
+  Raw model output may include noisy or uncertain detections:
+
+    • Setting a confidence threshold (e.g. 0.5) eliminates weak predictions.
+    • Boolean tensor masking (scores >= threshold) selects only trusted boxes.
+
+instructions:
+  - Extract confidence scores from boxes.conf into a variable named scores
+  - Create a boolean mask where scores >= threshold
+  - Filter boxes using the mask and store in filtered_boxes
+  - Print the count of kept detections
+
+hint: |
+  mask = scores >= threshold
+  filtered_boxes = boxes[mask]
+
+success_message: >
+  Great job! Filtering by confidence works.
+
+next_lesson: lesson07

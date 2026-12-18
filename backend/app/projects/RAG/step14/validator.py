@@ -1,5 +1,8 @@
 from langchain_core.prompts import PromptTemplate
-from langchain_ollama import AIMessage
+try:
+    from langchain_core.messages import AIMessage
+except ImportError:
+    from langchain_ollama import AIMessage
 
 
 def validate(namespace):

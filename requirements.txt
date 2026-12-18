@@ -7,3 +7,9 @@ matplotlib
 streamlit
 fastapi
 uvicorn
+ultralytics
+opencv-python
+transformers
+datasets
+accelerate
+evaluate

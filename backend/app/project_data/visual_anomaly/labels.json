@@ -1,0 +1,190 @@
+{
+  "image_size": [
+    32,
+    32
+  ],
+  "splits": {
+    "normal": {
+      "count": 30,
+      "label": 0
+    },
+    "val_clean": {
+      "count": 8,
+      "label": 0
+    },
+    "val_defect": {
+      "count": 8,
+      "label": 1
+    }
+  },
+  "samples": [
+    {
+      "filename": "clean_00.png",
+      "split": "val_clean",
+      "is_defective": 0,
+      "defect_type": "none",
+      "mask_file": null,
+      "bbox": null
+    },
+    {
+      "filename": "clean_01.png",
+      "split": "val_clean",
+      "is_defective": 0,
+      "defect_type": "none",
+      "mask_file": null,
+      "bbox": null
+    },
+    {
+      "filename": "clean_02.png",
+      "split": "val_clean",
+      "is_defective": 0,
+      "defect_type": "none",
+      "mask_file": null,
+      "bbox": null
+    },
+    {
+      "filename": "clean_03.png",
+      "split": "val_clean",
+      "is_defective": 0,
+      "defect_type": "none",
+      "mask_file": null,
+      "bbox": null
+    },
+    {
+      "filename": "clean_04.png",
+      "split": "val_clean",
+      "is_defective": 0,
+      "defect_type": "none",
+      "mask_file": null,
+      "bbox": null
+    },
+    {
+      "filename": "clean_05.png",
+      "split": "val_clean",
+      "is_defective": 0,
+      "defect_type": "none",
+      "mask_file": null,
+      "bbox": null
+    },
+    {
+      "filename": "clean_06.png",
+      "split": "val_clean",
+      "is_defective": 0,
+      "defect_type": "none",
+      "mask_file": null,
+      "bbox": null
+    },
+    {
+      "filename": "clean_07.png",
+      "split": "val_clean",
+      "is_defective": 0,
+      "defect_type": "none",
+      "mask_file": null,
+      "bbox": null
+    },
+    {
+      "filename": "defect_00.png",
+      "split": "val_defect",
+      "is_defective": 1,
+      "defect_type": "spot",
+      "mask_file": "defect_00.png",
+      "bbox": [
+        7,
+        8,
+        14,
+        15
+      ]
+    },
+    {
+      "filename": "defect_01.png",
+      "split": "val_defect",
+      "is_defective": 1,
+      "defect_type": "spot",
+      "mask_file": "defect_01.png",
+      "bbox": [
+        18,
+        10,
+        25,
+        17
+      ]
+    },
+    {
+      "filename": "defect_02.png",
+      "split": "val_defect",
+      "is_defective": 1,
+      "defect_type": "spot",
+      "mask_file": "defect_02.png",
+      "bbox": [
+        11,
+        19,
+        18,
+        26
+      ]
+    },
+    {
+      "filename": "defect_03.png",
+      "split": "val_defect",
+      "is_defective": 1,
+      "defect_type": "spot",
+      "mask_file": "defect_03.png",
+      "bbox": [
+        17,
+        18,
+        24,
+        25
+      ]
+    },
+    {
+      "filename": "defect_04.png",
+      "split": "val_defect",
+      "is_defective": 1,
+      "defect_type": "scratch",
+      "mask_file": "defect_04.png",
+      "bbox": [
+        5,
+        7,
+        26,
+        16
+      ]
+    },
+    {
+      "filename": "defect_05.png",
+      "split": "val_defect",
+      "is_defective": 1,
+      "defect_type": "scratch",
+      "mask_file": "defect_05.png",
+      "bbox": [
+        7,
+        9,
+        26,
+        26
+      ]
+    },
+    {
+      "filename": "defect_06.png",
+      "split": "val_defect",
+      "is_defective": 1,
+      "defect_type": "scratch",
+      "mask_file": "defect_06.png",
+      "bbox": [
+        6,
+        15,
+        27,
+        18
+      ]
+    },
+    {
+      "filename": "defect_07.png",
+      "split": "val_defect",
+      "is_defective": 1,
+      "defect_type": "scratch",
+      "mask_file": "defect_07.png",
+      "bbox": [
+        15,
+        5,
+        19,
+        27
+      ]
+    }
+  ]
+}

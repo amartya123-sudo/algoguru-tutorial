@@ -1,0 +1,43 @@
+id: lesson09
+
+title: Batch Seq2Seq Tokenization
+
+difficulty: Intermediate
+
+estimated_time: 6
+
+objective: >
+  Map input articles with task prefix and target summaries into model inputs and labels for training.
+
+concept: |
+  In encoder-decoder training, inputs and targets are tokenized separately:
+
+    • Inputs: Prepended with 'summarize: ' and mapped to 'input_ids'.
+
+    • Labels: Target summaries are tokenized and assigned to model_inputs['labels'].
+
+    • dataset.map(preprocess_function, batched=True) transforms the dataset at scale.
+
+instructions:
+  - Define preprocess_function(examples) that adds 'summarize: ' prefix to articles
+  - Tokenize inputs with max_length=128, truncation=True, padding="max_length"
+  - Tokenize targets with max_length=32, truncation=True, padding="max_length"
+  - Assign labels["input_ids"] into model_inputs["labels"]
+  - Map preprocess_function across train_data into 'tokenized_train' and test_data into 'tokenized_test'
+
+hint: |
+  def preprocess_function(examples):
+      inputs = ["summarize: " + doc for doc in examples["article"]]
+      targets = examples["summary"]
+      model_inputs = tokenizer(inputs, max_length=128, truncation=True, padding="max_length")
+      labels = tokenizer(targets, max_length=32, truncation=True, padding="max_length")
+      model_inputs["labels"] = labels["input_ids"]
+      return model_inputs
+
+  tokenized_train = train_data.map(preprocess_function, batched=True)
+  tokenized_test = test_data.map(preprocess_function, batched=True)
+
+success_message: >
+  Awesome! Batch Seq2Seq tokenization completed.
+
+next_lesson: lesson10

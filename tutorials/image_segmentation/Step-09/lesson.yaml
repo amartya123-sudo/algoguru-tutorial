@@ -1,0 +1,52 @@
+id: lesson09
+
+title: Train U-Net on Synthetic Data
+
+difficulty: Intermediate
+
+estimated_time: 7
+
+objective: >
+  Execute a multi-epoch training loop optimizing U-Net parameters using Adam and BCE-Dice loss.
+
+concept: |
+  Training a segmentation network follows the standard PyTorch training loop:
+
+    • Model set to model.train().
+
+    • Zero gradients with optimizer.zero_grad().
+
+    • Forward pass produces raw pixel logits.
+
+    • Compute loss with bce_dice_loss(outputs, masks).
+
+    • Backward pass loss.backward() and step optimizer with optimizer.step().
+
+instructions:
+  - Create variable 'optimizer' using torch.optim.Adam(model.parameters(), lr=1e-3)
+  - Set 'num_epochs' = 2
+  - Initialize empty list 'train_losses'
+  - Loop through epochs and train_loader, performing forward, loss, backward, and optimizer step
+  - Record each epoch's average loss into 'train_losses'
+
+hint: |
+  optimizer = torch.optim.Adam(model.parameters(), lr=1e-3)
+  num_epochs = 2
+  train_losses = []
+  for epoch in range(num_epochs):
+      model.train()
+      epoch_loss = 0.0
+      for images, masks in train_loader:
+          optimizer.zero_grad()
+          outputs = model(images)
+          loss = bce_dice_loss(outputs, masks)
+          loss.backward()
+          optimizer.step()
+          epoch_loss += loss.item()
+      avg_loss = epoch_loss / len(train_loader)
+      train_losses.append(avg_loss)
+
+success_message: >
+  Great! U-Net training loop executed successfully.
+
+next_lesson: lesson10

@@ -1,0 +1,37 @@
+id: lesson05
+
+title: Manual Model Inference and Logits
+
+difficulty: Beginner
+
+estimated_time: 10
+
+objective: >
+  Perform manual forward pass through the transformer model to obtain raw logits and probabilities.
+
+concept: |
+  Looking under the hood of the pipeline reveals the full deep learning workflow:
+
+    • Passing inputs to AutoModelForSequenceClassification yields raw unnormalized scores called logits.
+
+    • Applying torch.nn.functional.softmax along the last dimension converts logits into class probabilities (summing to 1.0).
+
+    • torch.argmax identifies the index of the highest probability prediction.
+
+instructions:
+  - Load AutoModelForSequenceClassification for 'distilbert-base-uncased-finetuned-sst-2-english' into model
+  - Run inference with torch.no_grad() and store in variable outputs
+  - Extract logits from outputs.logits
+  - Apply torch.nn.functional.softmax(logits, dim=-1) into variable probabilities
+  - Compute predicted class index with torch.argmax(probabilities, dim=-1) into variable predicted
+
+hint: |
+  outputs = model(**inputs)
+  logits = outputs.logits
+  probabilities = torch.nn.functional.softmax(logits, dim=-1)
+  predicted = torch.argmax(probabilities, dim=-1)
+
+success_message: >
+  Great! Manual inference and probability extraction complete.
+
+next_lesson: lesson06

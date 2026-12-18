@@ -1,0 +1,33 @@
+id: lesson09
+
+title: Understanding IoU (Intersection over Union)
+
+difficulty: Intermediate
+
+estimated_time: 10
+
+objective: >
+  Implement the Intersection over Union (IoU) metric to evaluate box overlap.
+
+concept: |
+  Intersection over Union (IoU) measures localization quality:
+
+    • IoU = Area of Overlap / Area of Union
+    • An IoU of 1.0 indicates identical bounding boxes.
+    • An IoU >= 0.5 is the standard threshold for a correct detection (True Positive).
+
+instructions:
+  - Complete the calculate_iou function for two boxes [x1, y1, x2, y2]
+  - Compute intersection coordinates and area
+  - Compute areas of box_a, box_b and the union area
+  - Guard against division by zero and return intersection / union
+  - Compute iou for box_a = [100, 100, 300, 300] and box_b = [150, 150, 350, 350]
+
+hint: |
+  intersection = max(0, min(x2a, x2b) - max(x1a, x1b)) * max(0, min(y2a, y2b) - max(y1a, y1b))
+  union = area_a + area_b - intersection
+
+success_message: >
+  Great! IoU correctly calculated.
+
+next_lesson: lesson10

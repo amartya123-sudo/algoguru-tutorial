@@ -1,0 +1,32 @@
+id: lesson01
+
+title: Import NLP Libraries
+
+difficulty: Beginner
+
+estimated_time: 3
+
+objective: >
+  Import the essential libraries used for Natural Language Processing and sentiment analysis.
+
+concept: |
+  Natural Language Processing (NLP) enables machines to understand human language:
+
+    • transformers provides state-of-the-art pretrained transformer architectures (BERT, DistilBERT, RoBERTa).
+
+    • pipeline is a high-level API for running instant inference on common NLP tasks.
+
+    • torch provides the underlying tensor and neural network computation framework.
+
+instructions:
+  - Import pipeline from transformers
+  - Import torch
+
+hint: |
+  from transformers import pipeline
+  import torch
+
+success_message: >
+  Excellent! NLP libraries imported successfully.
+
+next_lesson: lesson02

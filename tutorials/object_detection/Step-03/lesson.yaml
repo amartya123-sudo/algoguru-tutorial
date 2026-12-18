@@ -1,0 +1,29 @@
+id: lesson03
+
+title: Detect Objects in an Image
+
+difficulty: Beginner
+
+estimated_time: 5
+
+objective: >
+  Run object detection on an image using the YOLO model.
+
+concept: |
+  Running inference with YOLO requires a single line:
+
+    • Passing an image path to the model scans the full image in one forward pass.
+    • The output is a list of Results objects containing boxes, class predictions, and probabilities.
+
+instructions:
+  - Run detection on 'assets/street.jpg' using model
+  - Store the results in a variable named results
+  - Print results
+
+hint: |
+  results = model('assets/street.jpg')
+
+success_message: >
+  Excellent! Object detection completed.
+
+next_lesson: lesson04

@@ -1,9 +1,10 @@
+import os
 from redis import Redis
 from rq import Worker, Queue
 
 redis = Redis(
-    host="redis",
-    port=6379,
+    host=os.getenv("REDIS_HOST", "localhost"),
+    port=int(os.getenv("REDIS_PORT", 6379)),
 )
 
 queue = Queue(

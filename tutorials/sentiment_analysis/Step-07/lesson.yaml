@@ -1,0 +1,36 @@
+id: lesson07
+
+title: Load a Text Dataset
+
+difficulty: Intermediate
+
+estimated_time: 8
+
+objective: >
+  Load and inspect structured text datasets using HuggingFace datasets library.
+
+concept: |
+  The HuggingFace datasets library provides memory-mapped data handling:
+
+    • load_dataset('imdb') loads standard train and test splits.
+
+    • Datasets contain feature columns such as 'text' (raw string) and 'label' (0 or 1 integer).
+
+    • Elements can be accessed with standard indexing: dataset['train'][0].
+
+instructions:
+  - Import load_dataset from datasets
+  - Load the 'imdb' dataset into variable dataset
+  - Extract the first training example into variable first_example
+  - Store the number of training examples in variable num_train
+  - Print the text and label of first_example
+
+hint: |
+  dataset = load_dataset("imdb")
+  first_example = dataset["train"][0]
+  num_train = len(dataset["train"])
+
+success_message: >
+  Great! Dataset loaded and inspected successfully.
+
+next_lesson: lesson08

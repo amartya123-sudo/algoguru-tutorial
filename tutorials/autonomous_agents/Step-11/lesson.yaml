@@ -1,0 +1,8 @@
+title: "Orchestrate a Multi-Agent Handoff (Supervisor + Researcher + Analyst)"
+objective: "Build create_scoped_registry() and run_multi_agent_workflow() coordinating a Planner/Supervisor, Researcher Agent, Analyst Agent, and Critic."
+concept: "Multi-agent architectures isolate capabilities via least-privilege tool scoping. The Researcher only searches runbooks, the Analyst only queries metrics and computes math, and the Supervisor routes handoffs before Critic verification."
+instructions:
+  - "Implement create_scoped_registry(master_tools, allowed_names) restricting each agent to only its permitted tools."
+  - "Implement run_specialist_agent(role, goal, llm, scoped_tools, max_steps=4) using ReAct + ToolError recovery."
+  - "Implement run_multi_agent_workflow(query, ...) routing Researcher -> Analyst -> Critic and returning the verified answer plus full execution trace."
+hint: "Raise PermissionError (or ValueError) inside execute_scoped_tool if an agent attempts to call a tool outside its allowed_names."

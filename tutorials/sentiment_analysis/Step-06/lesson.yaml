@@ -1,0 +1,33 @@
+id: lesson06
+
+title: Map Class Indices to Human-Readable Labels
+
+difficulty: Intermediate
+
+estimated_time: 8
+
+objective: >
+  Translate numeric model predictions into categorical sentiment labels and confidence scores.
+
+concept: |
+  Transformer classification models store category metadata in their configuration:
+
+    • model.config.id2label provides a dictionary mapping integers (0, 1) to labels ('NEGATIVE', 'POSITIVE').
+
+    • Accessing probabilities[0][predicted.item()].item() extracts the exact scalar confidence.
+
+instructions:
+  - Retrieve the label mapping from model.config.id2label into variable id2label
+  - Lookup the predicted category into variable label
+  - Extract the scalar confidence probability into variable confidence
+  - Print the resulting sentiment and confidence percentage
+
+hint: |
+  id2label = model.config.id2label
+  label = id2label[predicted.item()]
+  confidence = probabilities[0][predicted.item()].item()
+
+success_message: >
+  Awesome! Class indices mapped to human-readable labels.
+
+next_lesson: lesson07

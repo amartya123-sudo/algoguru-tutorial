@@ -1,0 +1,67 @@
+{
+  "policies": [
+    {
+      "policy_id": "POL-REFUND-01",
+      "category": "billing",
+      "title": "Standard Refund & Duplicate Charge Policy",
+      "max_refund_usd": 500,
+      "sla_hours": 24,
+      "summary": "Full refund eligible within 30 days or immediately for verified duplicate charges."
+    },
+    {
+      "policy_id": "POL-BILLING-02",
+      "category": "billing",
+      "title": "Invoice & Subscription Tier Adjustment",
+      "max_refund_usd": 200,
+      "sla_hours": 24,
+      "summary": "Prorated credits apply for mid-cycle downgrades and enterprise invoice corrections."
+    },
+    {
+      "policy_id": "POL-SECURITY-01",
+      "category": "security",
+      "title": "Account Takeover, Credential Leak & Key Rotation",
+      "max_refund_usd": 0,
+      "sla_hours": 1,
+      "summary": "Immediately revoke exposed API keys, enforce password reset, and escalate to SecOps."
+    },
+    {
+      "policy_id": "POL-ACCESS-01",
+      "category": "account",
+      "title": "SSO, MFA Lockout & Role Permission Policy",
+      "max_refund_usd": 0,
+      "sla_hours": 4,
+      "summary": "Verify workspace admin identity before resetting MFA or modifying RBAC permissions."
+    },
+    {
+      "policy_id": "POL-OUTAGE-01",
+      "category": "technical",
+      "title": "Production Incident & SLA Credit Policy",
+      "max_refund_usd": 1000,
+      "sla_hours": 2,
+      "summary": "P1 outages exceeding 99.9% SLA threshold qualify for automated service credits."
+    },
+    {
+      "policy_id": "POL-GENERAL-01",
+      "category": "general",
+      "title": "General Product Inquiry & Documentation Guidance",
+      "max_refund_usd": 0,
+      "sla_hours": 48,
+      "summary": "Provide official documentation links and route feature requests to product feedback."
+    }
+  ],
+  "model_tiers": {
+    "fast-8b": {
+      "input_cost_per_1k_usd": 0.0002,
+      "output_cost_per_1k_usd": 0.0004,
+      "avg_latency_ms": 180,
+      "max_complexity_score": 0.55
+    },
+    "reasoning-70b": {
+      "input_cost_per_1k_usd": 0.0018,
+      "output_cost_per_1k_usd": 0.0036,
+      "avg_latency_ms": 620,
+      "max_complexity_score": 1.0
+    }
+  },
+  "default_budget_usd": 0.05
+}

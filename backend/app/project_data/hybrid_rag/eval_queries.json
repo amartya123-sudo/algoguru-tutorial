@@ -1,0 +1,72 @@
+[
+  {
+    "query_id": "q01",
+    "query": "kid k-2026-q4 900",
+    "category_filter": null,
+    "relevant_doc_ids": ["auth_architecture"],
+    "expected_keywords": ["RS256", "k-2026-q4", "900"]
+  },
+  {
+    "query_id": "q02",
+    "query": "k-2026-q3 P99_VECTOR_TIMEOUT",
+    "category_filter": null,
+    "relevant_doc_ids": ["incident_postmortem"],
+    "expected_keywords": ["k-2026-q3", "P99_VECTOR_TIMEOUT", "250ms"]
+  },
+  {
+    "query_id": "q03",
+    "query": "ef_search 128 M 32",
+    "category_filter": null,
+    "relevant_doc_ids": ["vector_indexing"],
+    "expected_keywords": ["M=32", "ef_search=128", "98.4%"]
+  },
+  {
+    "query_id": "q04",
+    "query": "TIER-STARTER-0 10000",
+    "category_filter": null,
+    "relevant_doc_ids": ["billing_tiers"],
+    "expected_keywords": ["TIER-STARTER-0", "10,000", "429"]
+  },
+  {
+    "query_id": "q05",
+    "query": "ragctl snapshot prev-stable",
+    "category_filter": null,
+    "relevant_doc_ids": ["deployment_runbook"],
+    "expected_keywords": ["ragctl", "prev-stable", "90"]
+  },
+  {
+    "query_id": "q06",
+    "query": "revoking expired signatures automatically",
+    "category_filter": null,
+    "relevant_doc_ids": ["auth_architecture"],
+    "expected_keywords": ["revocation", "revoked_jti_set", "150"]
+  },
+  {
+    "query_id": "q07",
+    "query": "quantizing dense embeddings and normalizing inner products",
+    "category_filter": null,
+    "relevant_doc_ids": ["vector_indexing"],
+    "expected_keywords": ["int8", "L2-normalized", "3.7x"]
+  },
+  {
+    "query_id": "q08",
+    "query": "throttled requests and billed overages on starter accounts",
+    "category_filter": null,
+    "relevant_doc_ids": ["billing_tiers"],
+    "expected_keywords": ["429", "overage", "0.04"]
+  },
+  {
+    "query_id": "q09",
+    "query": "truncating overlapping citations cleanly under budget",
+    "category_filter": "architecture",
+    "relevant_doc_ids": ["architecture_guide"],
+    "expected_keywords": ["doc_id#chunk_id", "max_words", "nDCG"]
+  },
+  {
+    "query_id": "q10",
+    "query": "degrading gracefully to lexical search when compaction spikes latency",
+    "category_filter": "incident",
+    "relevant_doc_ids": ["incident_postmortem"],
+    "expected_keywords": ["120ms", "BM25", "circuit breaker"]
+  }
+]

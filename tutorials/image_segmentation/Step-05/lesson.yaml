@@ -1,0 +1,45 @@
+id: lesson05
+
+title: U-Net Encoder Architecture
+
+difficulty: Intermediate
+
+estimated_time: 7
+
+objective: >
+  Build ConvBlock and the Contracting (Encoder) path of U-Net that downsamples spatial resolution while capturing context.
+
+concept: |
+  U-Net consists of an encoder (contracting path) and a decoder (expanding path):
+
+    • ConvBlock: Two consecutive 3x3 Conv2d layers with BatchNorm2d and ReLU activations.
+
+    • Downsampling: 2x2 MaxPool2d halves spatial height and width at each stage.
+
+    • Feature storage: Intermediate feature maps must be retained to serve as skip connections for the decoder.
+
+instructions:
+  - Implement class ConvBlock(nn.Module) with two 3x3 convolutions, BatchNorm, and ReLU
+  - Implement class Encoder(nn.Module) with channels=(3, 64, 128, 256)
+  - In forward(x), store intermediate feature maps in a list 'features' before max-pooling
+  - Instantiate variable 'encoder' and pass test_input through it to extract 'features'
+
+hint: |
+  class ConvBlock(nn.Module):
+      def __init__(self, in_ch, out_ch):
+          super().__init__()
+          self.conv = nn.Sequential(
+              nn.Conv2d(in_ch, out_ch, 3, padding=1),
+              nn.BatchNorm2d(out_ch),
+              nn.ReLU(inplace=True),
+              nn.Conv2d(out_ch, out_ch, 3, padding=1),
+              nn.BatchNorm2d(out_ch),
+              nn.ReLU(inplace=True),
+          )
+      def forward(self, x):
+          return self.conv(x)
+
+success_message: >
+  Excellent! U-Net Encoder constructed successfully.
+
+next_lesson: lesson06

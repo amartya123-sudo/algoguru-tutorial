@@ -1,0 +1,39 @@
+id: lesson08
+
+title: Dataset Preparation & Train/Test Split
+
+difficulty: Intermediate
+
+estimated_time: 5
+
+objective: >
+  Build a paired article-summary dataset and perform a clean 80/20 train/test split using HuggingFace Datasets.
+
+concept: |
+  Seq2Seq fine-tuning requires parallel input-target text corpora:
+
+    • Input feature: 'article' (the source text to summarize).
+
+    • Target feature: 'summary' (the ground-truth target text).
+
+    • Dataset.from_dict() creates memory-efficient Arrow tables.
+
+    • train_test_split(test_size=0.2) splits data reproducibly.
+
+instructions:
+  - Create 'raw_dataset' from dict with 'article' and 'summary' lists (each containing 100 samples)
+  - Split dataset into train and test with test_size=0.2, seed=42
+  - Store splits in 'train_data' and 'test_data'
+
+hint: |
+  from datasets import Dataset
+
+  raw_dataset = Dataset.from_dict({"article": articles, "summary": summaries})
+  split = raw_dataset.train_test_split(test_size=0.2, seed=42)
+  train_data = split["train"]
+  test_data = split["test"]
+
+success_message: >
+  Great! Parallel summarization dataset built and split.
+
+next_lesson: lesson09

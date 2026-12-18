@@ -1,0 +1,31 @@
+id: lesson08
+
+title: Count Objects in an Image
+
+difficulty: Intermediate
+
+estimated_time: 8
+
+objective: >
+  Count detected objects by category using Counter and model.names.
+
+concept: |
+  Practical computer vision tasks often require tallying objects:
+
+    • model.names maps integer class IDs to human-readable strings (e.g. 0 -> 'person').
+    • Python's collections.Counter aggregates items into a frequency dictionary.
+
+instructions:
+  - Run detection on 'assets/street.jpg' and get the first result
+  - Convert result.boxes.cls to a Python list
+  - Map each class ID to its name using model.names into class_names_list
+  - Count occurrences with Counter(class_names_list) and store in counts
+  - Print the counts
+
+hint: |
+  class_names_list = [model.names[int(cls)] for cls in class_ids]
+
+success_message: >
+  Awesome! Object counting works.
+
+next_lesson: lesson09

@@ -1,0 +1,4 @@
+Release v2.4.0 (Nov 18, 2026) introduced a Redis connection-pool timeout regression in us-east.
+Observed Impact: Increased 5xx error rate and elevated P95 latency during peak traffic.
+Mitigation Runbook: Roll back connection-pool settings to v2.3.9 and flush stale cache keys.
+Expected Recovery Time: 10 minutes after rollback completes.

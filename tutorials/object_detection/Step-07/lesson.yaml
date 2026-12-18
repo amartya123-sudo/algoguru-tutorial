@@ -1,0 +1,31 @@
+id: lesson07
+
+title: Filter Detections by Class
+
+difficulty: Intermediate
+
+estimated_time: 8
+
+objective: >
+  Filter detections to target specific classes such as persons and cars.
+
+concept: |
+  YOLO models support selective inference by passing class IDs:
+
+    • COCO class 0 corresponds to 'person'.
+    • COCO class 2 corresponds to 'car'.
+    • Passing classes=[0, 2] instructs YOLO to predict only matching objects.
+
+instructions:
+  - Run detection on 'assets/street.jpg' with classes=[0, 2]
+  - Store the output in a variable named results
+  - Extract the first item into a variable named result
+  - Print the detected class IDs
+
+hint: |
+  results = model('assets/street.jpg', classes=[0, 2])
+
+success_message: >
+  Excellent! Class filtering works.
+
+next_lesson: lesson08

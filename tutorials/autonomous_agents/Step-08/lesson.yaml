@@ -1,0 +1,8 @@
+title: "Add Working Memory & Sliding Context Window"
+objective: "Implement AgentMemory with a sliding context window that keeps the system prompt pinned while retaining recent multi-turn exchanges."
+concept: "Long-running agents accumulate large scratchpads across user turns. A sliding context window trims older non-system messages while keeping instructions and recent facts intact."
+instructions:
+  - "Implement AgentMemory.add_message(role, content) and get_context_messages()."
+  - "Pin the initial system message at index 0 so instructions and tool schemas are never trimmed."
+  - "When non-system messages exceed max_history, keep only the most recent max_history messages."
+hint: "Slice non_system[-self.max_history:] and prepend [system_message] if present."

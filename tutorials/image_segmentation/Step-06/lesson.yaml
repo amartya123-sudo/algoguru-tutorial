@@ -1,0 +1,48 @@
+id: lesson06
+
+title: U-Net Decoder & Skip Connections
+
+difficulty: Intermediate
+
+estimated_time: 7
+
+objective: >
+  Build the Expanding (Decoder) path of U-Net using ConvTranspose2d upsampling and concatenated skip connections.
+
+concept: |
+  The decoder restores spatial resolution and combines high-level context with low-level details:
+
+    • Upsampling: nn.ConvTranspose2d(in, out, kernel_size=2, stride=2) doubles spatial dimensions.
+
+    • Skip Connections: torch.cat([upsampled, skip], dim=1) links high-resolution encoder features directly to decoder layers.
+
+    • Precision Localization: Skip connections allow the network to retain sharp boundaries lost during pooling.
+
+instructions:
+  - Implement class Decoder(nn.Module) with channels=(256, 128, 64)
+  - In forward(features), upsample using ConvTranspose2d, concatenate the corresponding skip connection, and pass through ConvBlock
+  - Instantiate variable 'decoder' and run decoded = decoder(features)
+  - Verify that decoded output has restored spatial resolution (1, 64, 64, 64)
+
+hint: |
+  class Decoder(nn.Module):
+      def __init__(self, channels=(256, 128, 64)):
+          super().__init__()
+          self.upconvs = nn.ModuleList()
+          self.blocks = nn.ModuleList()
+          for i in range(len(channels) - 1):
+              self.upconvs.append(nn.ConvTranspose2d(channels[i], channels[i + 1], 2, stride=2))
+              self.blocks.append(ConvBlock(channels[i], channels[i + 1]))
+      def forward(self, features):
+          x = features[-1]
+          for i in range(len(self.upconvs)):
+              x = self.upconvs[i](x)
+              skip = features[-(i + 2)]
+              x = torch.cat([x, skip], dim=1)
+              x = self.blocks[i](x)
+          return x
+
+success_message: >
+  Great! U-Net Decoder with skip connections verified.
+
+next_lesson: lesson07

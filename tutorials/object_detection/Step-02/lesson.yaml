@@ -1,0 +1,35 @@
+id: lesson02
+
+title: Load a Pretrained YOLO Model
+
+difficulty: Beginner
+
+estimated_time: 5
+
+objective: >
+  Load a pretrained YOLOv8 model ready for object detection.
+
+concept: |
+  YOLO (You Only Look Once) models are trained on the COCO dataset covering 80 everyday classes.
+
+    YOLOv8 is available in several scales:
+
+    • yolov8n (Nano) — ultra-fast and lightweight
+    • yolov8s (Small) — balanced speed and accuracy
+    • yolov8m (Medium) — higher accuracy
+    • yolov8l (Large) & yolov8x (Extra Large) — maximum accuracy
+
+    In this course, we use yolov8n for fast inference without requiring a dedicated GPU.
+
+instructions:
+  - Load the YOLOv8 nano model ('yolov8n.pt')
+  - Store the instance in a variable named model
+  - Print the model
+
+hint: |
+  model = YOLO('yolov8n.pt')
+
+success_message: >
+  Great! Pretrained YOLO model loaded.
+
+next_lesson: lesson03

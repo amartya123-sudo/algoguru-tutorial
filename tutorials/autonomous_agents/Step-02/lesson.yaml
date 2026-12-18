@@ -1,0 +1,8 @@
+title: "Build a ToolRegistry & JSON Schema Generator"
+objective: "Build a ToolRegistry class that registers callable tools, auto-generates JSON parameter schemas from Python type hints, and safely dispatches tool execution."
+concept: "A ToolRegistry decouples tool definitions from agent orchestration. By inspecting Python function signatures and type annotations, the registry automatically produces structured schemas that an LLM can reason over."
+instructions:
+  - "Implement ToolRegistry.register(name, fn, description) to store tool metadata and parameter schemas."
+  - "Use inspect.signature to infer parameter types (str -> string, int -> integer, float -> number) and required parameters."
+  - "Implement get_schemas() and execute(name, arguments) with a clear error when an unknown tool is requested."
+hint: "Map Python type annotations using {str: 'string', int: 'integer', float: 'number', bool: 'boolean'} and check param.default is inspect.Parameter.empty for required fields."

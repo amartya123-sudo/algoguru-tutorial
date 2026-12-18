@@ -1,0 +1,45 @@
+id: lesson07
+
+title: Evaluate Summaries with ROUGE
+
+difficulty: Intermediate
+
+estimated_time: 5
+
+objective: >
+  Compute ROUGE-1, ROUGE-2, and ROUGE-L F1 scores to quantify summary overlap against a ground-truth reference.
+
+concept: |
+  ROUGE (Recall-Oriented Understudy for Gesting Evaluation) compares n-gram overlap between candidate and reference:
+
+    • ROUGE-1: Unigram (single word) overlap, measuring informativeness.
+
+    • ROUGE-2: Bigram (two consecutive words) overlap, measuring fluency.
+
+    • ROUGE-L: Longest Common Subsequence (LCS), measuring structural sentence ordering.
+
+    • Scores range between 0.0 (no overlap) and 1.0 (identical match).
+
+instructions:
+  - Create 'scorer' using rouge_scorer.RougeScorer(["rouge1", "rouge2", "rougeL"], use_stemmer=True)
+  - Set reference = "AI has transformed industries including healthcare and autonomous vehicles."
+  - Set hypothesis = summary_text
+  - Compute scores using scorer.score(reference, hypothesis)
+  - Extract F-measure values into variables 'rouge1', 'rouge2', and 'rougeL'
+
+hint: |
+  from rouge_score import rouge_scorer
+
+  scorer = rouge_scorer.RougeScorer(["rouge1", "rouge2", "rougeL"], use_stemmer=True)
+  reference = "AI has transformed industries including healthcare and autonomous vehicles."
+  hypothesis = summary_text
+
+  scores = scorer.score(reference, hypothesis)
+  rouge1 = scores["rouge1"].fmeasure
+  rouge2 = scores["rouge2"].fmeasure
+  rougeL = scores["rougeL"].fmeasure
+
+success_message: >
+  Excellent! ROUGE metrics computed successfully.
+
+next_lesson: lesson08

@@ -1,0 +1,30 @@
+id: lesson03
+
+title: Batch Processing Multiple Texts
+
+difficulty: Beginner
+
+estimated_time: 5
+
+objective: >
+  Classify multiple sentences concurrently using batch processing.
+
+concept: |
+  In production systems, processing sentences individually causes significant overhead:
+
+    • Passing a list of strings to the pipeline evaluates them in parallel batches.
+
+    • Each element in the returned list corresponds to an input sentence in the same order.
+
+instructions:
+  - Pass the texts list to analyzer and store the output in variable results
+  - Iterate through texts and results using zip
+  - Print the text, predicted label, and formatted confidence score
+
+hint: |
+  results = analyzer(texts)
+
+success_message: >
+  Great! Batch processing executed successfully.
+
+next_lesson: lesson04

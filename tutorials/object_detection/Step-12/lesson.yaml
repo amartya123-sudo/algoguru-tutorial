@@ -1,0 +1,32 @@
+id: lesson12
+
+title: Capstone: Complete Object Detection Pipeline
+
+difficulty: Advanced
+
+estimated_time: 30
+
+objective: >
+  Build an end-to-end object detection pipeline integrating detection, filtering, counting, IoU, and visualization.
+
+concept: |
+  Congratulations! In this capstone, you bring together all techniques learned:
+
+    • Load a pretrained YOLO model.
+    • Run detection and filter boxes by confidence.
+    • Count detected objects by category.
+    • Calculate IoU overlap metric between bounding boxes.
+    • Render and display annotated results.
+
+instructions:
+  - Complete each numbered TODO in starter.py
+  - Run the entire detection, filtering, counting, and IoU pipeline
+  - Verify counts and visualization
+
+hint: |
+  Review lessons 02 through 09 for reference implementations.
+
+success_message: >
+  Congratulations! You completed the Object Detection project.
+
+next_lesson: null

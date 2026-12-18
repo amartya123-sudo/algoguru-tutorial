@@ -4,7 +4,7 @@ from pathlib import Path
 class ProjectService:
 
     def __init__(self):
-        self.projects_dir = Path("app/projects")
+        self.projects_dir = Path(__file__).resolve().parent.parent / "projects"
 
     def project_path(self, project: str) -> Path:
         return (self.projects_dir / project)

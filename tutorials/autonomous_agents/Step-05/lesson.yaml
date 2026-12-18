@@ -1,0 +1,8 @@
+title: "Execute a Single Thought-Action-Observation Turn"
+objective: "Implement run_single_step(state, llm, registry) to execute one complete reasoning, tool-dispatch, and observation recording cycle."
+concept: "Every ReAct turn asks the LLM for the next decision, executes any requested tool via ToolRegistry, and feeds the formatted Observation back into AgentState so the LLM can reason over real data."
+instructions:
+  - "Send state['messages'] to llm.chat() and append the assistant reply."
+  - "Parse the reply using parse_agent_action(); if FinalAnswer, store state['final_answer'] and return."
+  - "If ToolCall, execute the tool, record the result in state['observations'], and append 'Observation: <json>' to state['messages']."
+hint: "Always increment state['step_count'] by 1 per turn so downstream loop guards know how many turns have executed."

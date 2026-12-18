@@ -1,0 +1,95 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [4 0 R 6 0 R 8 0 R] /Count 3 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+4 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents 5 0 R >>
+endobj
+5 0 obj
+<< /Length 736 >>
+stream
+BT
+/F1 11 Tf
+50 740 Td
+15 TL
+(NexusCloud Hybrid RAG Architecture Guide - Page 1) Tj T*
+(Category: architecture) Tj T*
+(## System Topology & Hybrid Ingestion Lifecycle) Tj T*
+(NexusCloud processes multi-format enterprise knowledge bases spanning Markdown) Tj T*
+(operational runbooks and paginated PDF architecture manuals. During ingestion,) Tj T*
+(each Markdown file maps to a single logical document while multi-page PDF) Tj T*
+(files emit one structured record per page preserving doc_id, category, and) Tj T*
+(1-indexed page numbers. Structure-aware chunking splits documents along) Tj T*
+(section headings before applying sliding word windows so overlapping passages) Tj T*
+(never bleed across unrelated topic boundaries.) Tj T*
+ET
+endstream
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents 7 0 R >>
+endobj
+7 0 obj
+<< /Length 777 >>
+stream
+BT
+/F1 11 Tf
+50 740 Td
+15 TL
+(NexusCloud Hybrid RAG Architecture Guide - Page 2) Tj T*
+(Category: architecture) Tj T*
+(## Metadata Pre-Filtering & Two-Stage Reranking) Tj T*
+(Applying metadata filters such as category or tenant_id after global vector) Tj T*
+(search causes post-filter recall collapse when top-k global candidates belong) Tj T*
+(to other categories. NexusCloud avoids empty result sets by pre-filtering) Tj T*
+(eligible chunk IDs before scoring both BM25 lexical postings and L2-normalized) Tj T*
+(dense embeddings. Reciprocal Rank Fusion \(RRF\) merges the two candidate lists) Tj T*
+(using 1 / \(k + rank\), followed by cross-feature passage reranking that rewards) Tj T*
+(exact phrase matches, query keyword coverage, and section heading alignment.) Tj T*
+ET
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents 9 0 R >>
+endobj
+9 0 obj
+<< /Length 679 >>
+stream
+BT
+/F1 11 Tf
+50 740 Td
+15 TL
+(NexusCloud Hybrid RAG Architecture Guide - Page 3) Tj T*
+(Category: architecture) Tj T*
+(## Grounded Context Assembly & Offline Evaluation) Tj T*
+(Before prompting a generator model, the citation assembler deduplicates) Tj T*
+(overlapping chunk IDs and formats passages as [doc_id#chunk_id] strictly) Tj T*
+(within a max_words context budget so prompt tokens never truncate silently.) Tj T*
+(Offline retrieval evaluation benchmarks BM25-only, Dense-only, and Hybrid RRF) Tj T*
+(pipelines across golden queries using Recall@k, Mean Reciprocal Rank \(MRR\),) Tj T*
+(and nDCG@k to prevent relevance regressions prior to production deployment.) Tj T*
+ET
+endstream
+endobj
+xref
+0 10
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000127 00000 n 
+0000000197 00000 n 
+0000000323 00000 n 
+0000001110 00000 n 
+0000001236 00000 n 
+0000002064 00000 n 
+0000002190 00000 n 
+trailer
+<< /Size 10 /Root 1 0 R >>
+startxref
+2920
+%%EOF

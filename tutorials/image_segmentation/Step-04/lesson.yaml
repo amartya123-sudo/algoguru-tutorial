@@ -1,0 +1,38 @@
+id: lesson04
+
+title: Train/Val Split & DataLoaders
+
+difficulty: Intermediate
+
+estimated_time: 5
+
+objective: >
+  Split the dataset into training (80%) and validation (20%) sets and wrap them in PyTorch DataLoaders.
+
+concept: |
+  Proper data hygiene requires splitting data before training:
+
+    • random_split creates independent training and validation subsets.
+
+    • DataLoader manages batching, shuffling, and multi-processing workers.
+
+    • Training loader shuffles data every epoch; validation loader does not shuffle.
+
+instructions:
+  - Split dataset into 'train_dataset' (80%) and 'val_dataset' (20%) using random_split
+  - Create 'train_loader' with batch_size=8 and shuffle=True
+  - Create 'val_loader' with batch_size=8 and shuffle=False
+  - Extract the first batch from train_loader into 'batch_images', 'batch_masks'
+
+hint: |
+  train_size = int(0.8 * len(dataset))
+  val_size = len(dataset) - train_size
+  train_dataset, val_dataset = random_split(dataset, [train_size, val_size])
+  train_loader = DataLoader(train_dataset, batch_size=8, shuffle=True)
+  val_loader = DataLoader(val_dataset, batch_size=8, shuffle=False)
+  batch_images, batch_masks = next(iter(train_loader))
+
+success_message: >
+  Great! DataLoaders prepared for training.
+
+next_lesson: lesson05

@@ -1,0 +1,31 @@
+id: lesson04
+
+title: Explore Detection Results
+
+difficulty: Beginner
+
+estimated_time: 8
+
+objective: >
+  Inspect bounding boxes, confidence scores, and class IDs from detection results.
+
+concept: |
+  Each detection result contains a boxes object with essential tensors:
+
+    • boxes.xyxy — Bounding box coordinates [x1, y1, x2, y2]
+    • boxes.conf — Confidence scores between 0.0 and 1.0
+    • boxes.cls — Predicted class index for each detected box
+
+instructions:
+  - Extract the boxes from result
+  - Print the box coordinates using boxes.xyxy
+  - Print the confidence scores using boxes.conf
+  - Print the class IDs using boxes.cls
+
+hint: |
+  boxes = result.boxes
+
+success_message: >
+  Great! You explored the detection results.
+
+next_lesson: lesson05

@@ -1,0 +1,8 @@
+title: "Implement the Full ReAct Loop with Loop Guards"
+objective: "Build run_react_agent() to chain multiple tool calls iteratively while enforcing max_steps and duplicate-action loop prevention."
+concept: "Autonomous loops can get stuck repeating the same tool call or exceed token budgets. Explicit max_steps limits and duplicate-signature guards guarantee safe termination."
+instructions:
+  - "Iterate while state['final_answer'] is None and state['step_count'] < max_steps."
+  - "Track each (action, sorted_json_args) signature; if repeated consecutively, stop safely or notify the LLM to choose a different path."
+  - "If max_steps is reached without final_answer, set a safe fallback summary and mark stopped_reason='max_steps'."
+hint: "Use json.dumps(action_input, sort_keys=True) to build a hashable signature for duplicate tool-call detection."

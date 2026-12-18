@@ -1,0 +1,41 @@
+id: lesson05
+
+title: Beam Search vs Sampling
+
+difficulty: Intermediate
+
+estimated_time: 6
+
+objective: >
+  Compare three generation strategies: greedy search, beam search, and temperature-based top-k sampling.
+
+concept: |
+  Decoding strategies fundamentally dictate output coherence and creativity:
+
+    • Greedy (num_beams=1): Fast and deterministic, but can get stuck in repetitive loops.
+
+    • Beam Search (num_beams=4): Keeps track of the N most probable sequence hypotheses, yielding higher grammatical quality.
+
+    • Sampling (do_sample=True, temperature=0.7, top_k=50): Introduces stochastic diversity, great for creative writing.
+
+instructions:
+  - Tokenize input_text into 'inputs'
+  - Generate 'greedy_text' using num_beams=1, do_sample=False
+  - Generate 'beam_text' using num_beams=4, do_sample=False
+  - Generate 'sample_text' using do_sample=True, top_k=50, temperature=0.7
+
+hint: |
+  inputs = tokenizer(input_text, return_tensors="pt", max_length=256, truncation=True)
+  greedy_ids = model.generate(inputs["input_ids"], max_length=50, num_beams=1, do_sample=False)
+  greedy_text = tokenizer.decode(greedy_ids[0], skip_special_tokens=True)
+
+  beam_ids = model.generate(inputs["input_ids"], max_length=50, num_beams=4, do_sample=False)
+  beam_text = tokenizer.decode(beam_ids[0], skip_special_tokens=True)
+
+  sample_ids = model.generate(inputs["input_ids"], max_length=50, do_sample=True, top_k=50, temperature=0.7)
+  sample_text = tokenizer.decode(sample_ids[0], skip_special_tokens=True)
+
+success_message: >
+  Great! Comparison of Greedy, Beam Search, and Sampling complete.
+
+next_lesson: lesson06

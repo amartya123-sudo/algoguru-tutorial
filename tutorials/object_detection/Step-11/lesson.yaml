@@ -1,0 +1,30 @@
+id: lesson11
+
+title: Train YOLO on Custom Data
+
+difficulty: Intermediate
+
+estimated_time: 15
+
+objective: >
+  Fine-tune YOLO on a custom dataset using model.train().
+
+concept: |
+  Ultralytics abstracts complex PyTorch training loops:
+
+    • A single model.train(data=..., epochs=...) call automates dataloading, loss computation, backpropagation, and metric evaluation.
+    • Pretrained weights are fine-tuned via transfer learning, minimizing training time.
+
+instructions:
+  - Load the YOLOv8 nano model ('yolov8n.pt') into variable model
+  - Train using data='assets/custom_dataset/data.yaml', epochs=1, imgsz=640
+  - Store the return value in train_results
+  - Print 'Training complete!'
+
+hint: |
+  train_results = model.train(data='assets/custom_dataset/data.yaml', epochs=1, imgsz=640)
+
+success_message: >
+  Excellent! Model trained successfully.
+
+next_lesson: lesson12

@@ -1,0 +1,8 @@
+title: "Define Deterministic Agent Tools"
+objective: "Implement three typed, deterministic Python tools (search_docs, query_metrics, and calculate) that return structured dictionaries."
+concept: "Autonomous agents rely on tools to interact with files, databases, and calculators. Deterministic structured dictionary outputs and safe AST arithmetic parsing prevent LLM hallucinations and code-injection vulnerabilities."
+instructions:
+  - "Implement search_docs(query: str) to scan data/runbooks/*.txt and return ranked matching excerpts."
+  - "Implement query_metrics(month: str, region: str) to look up telemetry from data/metrics.json."
+  - "Implement calculate(expression: str) using Python's ast module (never eval) supporting +, -, *, /, and parentheses."
+hint: "Use ast.parse(expression, mode='eval') and recursively evaluate only ast.BinOp, ast.UnaryOp, and numeric ast.Constant nodes."

@@ -1,0 +1,8 @@
+title: "Connect Local LLM Brain & System Prompt Builder"
+objective: "Build a role-aware system prompt builder and a LocalLLMClient wrapper for Ollama's /api/chat endpoint with deterministic temperature=0 settings."
+concept: "Agents use a structured system prompt containing tool JSON schemas and strict formatting rules. Setting temperature=0 stabilizes tool selection, and injecting a transport adapter keeps testing deterministic."
+instructions:
+  - "Implement build_system_prompt(role_name, role_goal, schemas) embedding tool schemas and JSON output instructions."
+  - "Implement LocalLLMClient.chat(messages) sending a JSON POST payload to Ollama /api/chat with temperature=0 and stream=False."
+  - "Support an optional transport function so tests and offline sandboxes can mock responses cleanly."
+hint: "Use urllib.request.Request when no custom transport is supplied, and extract payload['message']['content'] from the Ollama JSON response."

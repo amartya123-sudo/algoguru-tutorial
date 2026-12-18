@@ -1,0 +1,8 @@
+title: "Evaluate Agent Trajectories & Tool Accuracy"
+objective: "Build evaluate_agent() to benchmark multi-agent workflows across tool selection recall, step efficiency, error recovery rate, and answer assertions."
+concept: "Production AI agent teams cannot rely on eyeballing single runs. Trajectory evaluation measures whether the agent picked the right tools, recovered cleanly from errors, stayed within step budgets, and grounded its final answer."
+instructions:
+  - "Iterate through test_cases containing query, expected_tools, max_steps, and expected_substrings."
+  - "Score per-case tool_recall, within_step_budget, answer_passed, and recovery_count."
+  - "Return aggregate summary metrics: pass_rate, avg_tool_recall, avg_steps, and total_recoveries."
+hint: "Compare expected_tools against {obs['tool'] for obs in run['observations'] if not obs.get('is_error')}."

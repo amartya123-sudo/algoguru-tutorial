@@ -1,0 +1,31 @@
+id: lesson02
+
+title: Instant Sentiment Analysis with Pipeline
+
+difficulty: Beginner
+
+estimated_time: 5
+
+objective: >
+  Perform sentiment analysis on a text sample using the HuggingFace pipeline API.
+
+concept: |
+  The HuggingFace pipeline bundles preprocessing, model inference, and postprocessing into one function:
+
+    • Calling pipeline('sentiment-analysis') automatically loads a fine-tuned DistilBERT model.
+
+    • Passing a text string returns a prediction dictionary with 'label' (POSITIVE or NEGATIVE) and a confidence 'score'.
+
+instructions:
+  - Initialize the sentiment analysis pipeline into variable analyzer
+  - Predict the sentiment of 'I love learning about artificial intelligence!' into variable result
+  - Print result
+
+hint: |
+  analyzer = pipeline("sentiment-analysis")
+  result = analyzer("I love learning about artificial intelligence!")
+
+success_message: >
+  Excellent! You performed sentiment analysis using the pipeline API.
+
+next_lesson: lesson03

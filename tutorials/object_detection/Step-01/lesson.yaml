@@ -1,0 +1,32 @@
+id: lesson01
+
+title: Import Libraries
+
+difficulty: Beginner
+
+estimated_time: 3
+
+objective: >
+  Import the essential libraries for object detection.
+
+concept: |
+  Object detection requires specialized libraries:
+
+    • ultralytics provides YOLO models for real-time detection.
+
+    • PIL (Pillow) is used for loading and manipulating images.
+
+    • matplotlib is used for visualizing images and detection results.
+
+instructions:
+  - Import YOLO from ultralytics
+  - Import Image from PIL
+  - Import matplotlib.pyplot as plt
+
+hint: |
+  Use from ultralytics import YOLO, from PIL import Image, and import matplotlib.pyplot as plt
+
+success_message: >
+  Excellent! Libraries imported successfully.
+
+next_lesson: lesson02

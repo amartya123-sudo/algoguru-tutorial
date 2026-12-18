@@ -1,0 +1,17 @@
+title: Medical Image Segmentation with U-Net
+
+description: Learn to segment biomedical and visual images at the pixel level using U-Net, Dice loss, and IoU evaluation in PyTorch.
+
+lessons:
+  - lesson01
+  - lesson02
+  - lesson03
+  - lesson04
+  - lesson05
+  - lesson06
+  - lesson07
+  - lesson08
+  - lesson09
+  - lesson10
+  - lesson11
+  - lesson12

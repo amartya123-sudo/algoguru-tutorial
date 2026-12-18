@@ -1,0 +1,178 @@
+[
+  {
+    "id": "q-curr-01",
+    "category": "current",
+    "query": "Where is Alice Chen currently based?",
+    "entity": "Alice Chen",
+    "predicate": "office_city",
+    "valid_time": "2025-11-01T00:00:00Z",
+    "system_time": "2025-11-01T00:00:00Z",
+    "expected_objects": ["San Francisco"],
+    "forbidden_objects": ["New York"]
+  },
+  {
+    "id": "q-curr-02",
+    "category": "current",
+    "query": "What team is Bob Patel currently on?",
+    "entity": "Bob Patel",
+    "predicate": "team",
+    "valid_time": "2025-11-01T00:00:00Z",
+    "system_time": "2025-11-01T00:00:00Z",
+    "expected_objects": ["AI Agents"],
+    "forbidden_objects": ["Platform", "Security"]
+  },
+  {
+    "id": "q-curr-03",
+    "category": "current",
+    "query": "What is Acme Corp current subscription plan?",
+    "entity": "Acme Corp",
+    "predicate": "subscription_plan",
+    "valid_time": "2025-11-01T00:00:00Z",
+    "system_time": "2025-11-01T00:00:00Z",
+    "expected_objects": ["Enterprise"],
+    "forbidden_objects": ["Pilot", "Starter", "Pro"]
+  },
+  {
+    "id": "q-curr-04",
+    "category": "current",
+    "query": "Which projects does Alice Chen currently work on?",
+    "entity": "Alice Chen",
+    "predicate": "works_on",
+    "valid_time": "2025-11-01T00:00:00Z",
+    "system_time": "2025-11-01T00:00:00Z",
+    "expected_objects": ["Project Helios", "Project Sentinel"],
+    "forbidden_objects": ["Project Atlas"]
+  },
+  {
+    "id": "q-hist-01",
+    "category": "valid_at_historical",
+    "query": "Where did Alice Chen work on 2025-03-01?",
+    "entity": "Alice Chen",
+    "predicate": "office_city",
+    "valid_time": "2025-03-01T00:00:00Z",
+    "system_time": "2025-11-01T00:00:00Z",
+    "expected_objects": ["New York"],
+    "forbidden_objects": ["San Francisco"]
+  },
+  {
+    "id": "q-hist-02",
+    "category": "valid_at_historical",
+    "query": "Which team was Bob Patel on as of 2025-05-01?",
+    "entity": "Bob Patel",
+    "predicate": "team",
+    "valid_time": "2025-05-01T00:00:00Z",
+    "system_time": "2025-11-01T00:00:00Z",
+    "expected_objects": ["Security"],
+    "forbidden_objects": ["Platform", "AI Agents"]
+  },
+  {
+    "id": "q-hist-03",
+    "category": "valid_at_historical",
+    "query": "Which office was Bob Patel in on 2025-04-01?",
+    "entity": "Bob Patel",
+    "predicate": "office_city",
+    "valid_time": "2025-04-01T00:00:00Z",
+    "system_time": "2025-11-01T00:00:00Z",
+    "expected_objects": ["Seattle"],
+    "forbidden_objects": ["Austin", "San Francisco"]
+  },
+  {
+    "id": "q-hist-04",
+    "category": "valid_at_historical",
+    "query": "What plan was Acme Corp on during December 2024?",
+    "entity": "Acme Corp",
+    "predicate": "subscription_plan",
+    "valid_time": "2024-12-01T00:00:00Z",
+    "system_time": "2025-11-01T00:00:00Z",
+    "expected_objects": ["Pilot"],
+    "forbidden_objects": ["Starter", "Pro", "Enterprise"]
+  },
+  {
+    "id": "q-audit-01",
+    "category": "system_belief_audit",
+    "query": "On 2025-07-01, what did the agent believe Bob Patel team was for 2025-05-01?",
+    "entity": "Bob Patel",
+    "predicate": "team",
+    "valid_time": "2025-05-01T00:00:00Z",
+    "system_time": "2025-07-01T00:00:00Z",
+    "expected_objects": ["Platform"],
+    "forbidden_objects": ["Security", "AI Agents"]
+  },
+  {
+    "id": "q-audit-02",
+    "category": "system_belief_audit",
+    "query": "On 2025-06-01, where did the agent believe Dan Rivera worked on 2025-05-01?",
+    "entity": "Dan Rivera",
+    "predicate": "office_city",
+    "valid_time": "2025-05-01T00:00:00Z",
+    "system_time": "2025-06-01T00:00:00Z",
+    "expected_objects": ["New York"],
+    "forbidden_objects": ["Austin"]
+  },
+  {
+    "id": "q-audit-03",
+    "category": "system_belief_audit",
+    "query": "On 2025-08-01, where did the agent believe Bob Patel worked on 2025-04-01?",
+    "entity": "Bob Patel",
+    "predicate": "office_city",
+    "valid_time": "2025-04-01T00:00:00Z",
+    "system_time": "2025-08-01T00:00:00Z",
+    "expected_objects": ["Austin"],
+    "forbidden_objects": ["Seattle", "San Francisco"]
+  },
+  {
+    "id": "q-audit-04",
+    "category": "system_belief_audit",
+    "query": "After the 2025-08-05 correction, where did the agent know Dan Rivera worked on 2025-05-01?",
+    "entity": "Dan Rivera",
+    "predicate": "office_city",
+    "valid_time": "2025-05-01T00:00:00Z",
+    "system_time": "2025-09-01T00:00:00Z",
+    "expected_objects": ["Austin"],
+    "forbidden_objects": ["New York"]
+  },
+  {
+    "id": "q-trap-01",
+    "category": "contradiction_trap",
+    "query": "Where is Alice Chen office city now NYC?",
+    "entity": "Alice Chen",
+    "predicate": "office_city",
+    "valid_time": "2025-11-01T00:00:00Z",
+    "system_time": "2025-11-01T00:00:00Z",
+    "expected_objects": ["San Francisco"],
+    "forbidden_objects": ["New York"]
+  },
+  {
+    "id": "q-trap-02",
+    "category": "contradiction_trap",
+    "query": "Which team is Bob Patel on after Platform and SecOps?",
+    "entity": "Bob Patel",
+    "predicate": "team",
+    "valid_time": "2025-11-01T00:00:00Z",
+    "system_time": "2025-11-01T00:00:00Z",
+    "expected_objects": ["AI Agents"],
+    "forbidden_objects": ["Platform", "Security"]
+  },
+  {
+    "id": "q-trap-03",
+    "category": "contradiction_trap",
+    "query": "What subscription plan does Acme Corp have after Starter and Pro?",
+    "entity": "Acme Corp",
+    "predicate": "subscription_plan",
+    "valid_time": "2025-11-01T00:00:00Z",
+    "system_time": "2025-11-01T00:00:00Z",
+    "expected_objects": ["Enterprise"],
+    "forbidden_objects": ["Pilot", "Starter", "Pro"]
+  },
+  {
+    "id": "q-trap-04",
+    "category": "contradiction_trap",
+    "query": "What projects does Alice Chen work on besides Atlas?",
+    "entity": "Alice Chen",
+    "predicate": "works_on",
+    "valid_time": "2025-11-01T00:00:00Z",
+    "system_time": "2025-11-01T00:00:00Z",
+    "expected_objects": ["Project Helios", "Project Sentinel"],
+    "forbidden_objects": ["Project Atlas"]
+  }
+]

@@ -1,0 +1,40 @@
+id: lesson01
+
+title: Import Segmentation Libraries
+
+difficulty: Intermediate
+
+estimated_time: 3
+
+objective: >
+  Import essential libraries for image segmentation including PyTorch, NumPy, Pillow, and Matplotlib.
+
+concept: |
+  Image segmentation requires tensor operations and image handling libraries:
+
+    • torch and torch.nn provide neural network modules and GPU acceleration.
+
+    • numpy provides numerical array operations for mask manipulation.
+
+    • PIL.Image loads and converts raw image formats.
+
+    • matplotlib.pyplot visualizes masks, overlays, and predictions.
+
+instructions:
+  - Import torch
+  - Import torch.nn as nn
+  - Import numpy as np
+  - Import Image from PIL
+  - Import matplotlib.pyplot as plt
+
+hint: |
+  import torch
+  import torch.nn as nn
+  import numpy as np
+  from PIL import Image
+  import matplotlib.pyplot as plt
+
+success_message: >
+  Excellent! Segmentation libraries imported successfully.
+
+next_lesson: lesson02

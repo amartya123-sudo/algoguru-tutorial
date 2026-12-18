@@ -19,3 +19,9 @@ transformers
 torch
 scikit-learn
 pypdf
+ultralytics
+opencv-python
+datasets
+evaluate
+accelerate
+rouge_score

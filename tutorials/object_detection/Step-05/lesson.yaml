@@ -1,0 +1,29 @@
+id: lesson05
+
+title: Visualize Detections
+
+difficulty: Beginner
+
+estimated_time: 8
+
+objective: >
+  Render bounding boxes and labels onto the image using result.plot().
+
+concept: |
+  Visualizing predictions helps verify model behavior:
+
+    • result.plot() renders bounding boxes, class names, and confidence scores onto an RGB numpy array.
+    • Matplotlib displays the annotated array directly without saving to disk.
+
+instructions:
+  - Call result.plot() and store in a variable named annotated
+  - Display the annotated image with plt.imshow(annotated)
+  - Hide axes with plt.axis('off') and call plt.show()
+
+hint: |
+  annotated = result.plot()
+
+success_message: >
+  Awesome! Bounding boxes visualized.
+
+next_lesson: lesson06

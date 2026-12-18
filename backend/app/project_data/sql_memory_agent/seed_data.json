@@ -1,0 +1,190 @@
+{
+  "customers": [
+    {
+      "id": 1,
+      "name": "Alice Chen",
+      "email": "alice.chen@acme.io",
+      "tier": "pro",
+      "credit_balance": 1500
+    },
+    {
+      "id": 2,
+      "name": "Marcus Vance",
+      "email": "marcus.vance@globex.com",
+      "tier": "free",
+      "credit_balance": 0
+    },
+    {
+      "id": 3,
+      "name": "Priya Nair",
+      "email": "priya.nair@initech.dev",
+      "tier": "enterprise",
+      "credit_balance": 12500
+    },
+    {
+      "id": 4,
+      "name": "Elena Rostova",
+      "email": "elena.rostova@soylent.org",
+      "tier": "pro",
+      "credit_balance": 500
+    },
+    {
+      "id": 5,
+      "name": "Devon Brooks",
+      "email": "devon.brooks@umbrella.co",
+      "tier": "free",
+      "credit_balance": 250
+    }
+  ],
+  "orders": [
+    {
+      "id": 101,
+      "customer_id": 1,
+      "item": "Pro Annual Seat",
+      "amount_cents": 19900,
+      "status": "paid",
+      "created_at": "2026-10-01T09:15:00Z"
+    },
+    {
+      "id": 102,
+      "customer_id": 1,
+      "item": "GPU Compute Pack",
+      "amount_cents": 4900,
+      "status": "disputed",
+      "created_at": "2026-11-12T14:30:00Z"
+    },
+    {
+      "id": 103,
+      "customer_id": 2,
+      "item": "Starter API Credits",
+      "amount_cents": 2500,
+      "status": "paid",
+      "created_at": "2026-11-03T11:00:00Z"
+    },
+    {
+      "id": 104,
+      "customer_id": 2,
+      "item": "Vector Add-on",
+      "amount_cents": 3900,
+      "status": "pending",
+      "created_at": "2026-11-20T16:45:00Z"
+    },
+    {
+      "id": 105,
+      "customer_id": 3,
+      "item": "Enterprise SLA Pack",
+      "amount_cents": 120000,
+      "status": "paid",
+      "created_at": "2026-09-15T08:00:00Z"
+    },
+    {
+      "id": 106,
+      "customer_id": 3,
+      "item": "Dedicated VPC Node",
+      "amount_cents": 45000,
+      "status": "refunded",
+      "created_at": "2026-10-22T10:10:00Z"
+    },
+    {
+      "id": 107,
+      "customer_id": 4,
+      "item": "Pro Monthly Seat",
+      "amount_cents": 2900,
+      "status": "paid",
+      "created_at": "2026-11-18T12:20:00Z"
+    },
+    {
+      "id": 108,
+      "customer_id": 5,
+      "item": "Starter API Credits",
+      "amount_cents": 1500,
+      "status": "disputed",
+      "created_at": "2026-11-25T17:05:00Z"
+    }
+  ],
+  "tickets": [
+    {
+      "id": 201,
+      "customer_id": 1,
+      "subject": "Duplicate charge on GPU Compute Pack",
+      "status": "open"
+    },
+    {
+      "id": 202,
+      "customer_id": 2,
+      "subject": "Request upgrade from free to pro tier",
+      "status": "open"
+    },
+    {
+      "id": 203,
+      "customer_id": 3,
+      "subject": "Invoice copy for Enterprise SLA Pack",
+      "status": "resolved"
+    },
+    {
+      "id": 204,
+      "customer_id": 4,
+      "subject": "Webhook retry timeout on EU region",
+      "status": "open"
+    },
+    {
+      "id": 205,
+      "customer_id": 5,
+      "subject": "Refund request for Starter API Credits",
+      "status": "pending_approval"
+    }
+  ],
+  "episodic_memory": [
+    {
+      "id": 1,
+      "customer_id": 1,
+      "memory_key": "preferred_channel",
+      "memory_value": "email_only",
+      "updated_at": "2026-11-01T10:00:00Z"
+    },
+    {
+      "id": 2,
+      "customer_id": 1,
+      "memory_key": "timezone",
+      "memory_value": "America/Los_Angeles",
+      "updated_at": "2026-11-05T15:00:00Z"
+    },
+    {
+      "id": 3,
+      "customer_id": 2,
+      "memory_key": "billing_contact",
+      "memory_value": "finance@globex.com",
+      "updated_at": "2026-11-03T11:30:00Z"
+    },
+    {
+      "id": 4,
+      "customer_id": 3,
+      "memory_key": "sla_priority",
+      "memory_value": "p1_15min_response",
+      "updated_at": "2026-09-16T09:00:00Z"
+    },
+    {
+      "id": 5,
+      "customer_id": 4,
+      "memory_key": "preferred_region",
+      "memory_value": "eu-central-1",
+      "updated_at": "2026-11-18T13:00:00Z"
+    }
+  ],
+  "audit_logs": [
+    {
+      "id": 1,
+      "action_type": "refund_order",
+      "target_id": "106",
+      "details": "{\"customer_id\": 3, \"amount_cents\": 45000, \"reason\": \"duplicate_provisioning\"}",
+      "created_at": "2026-10-22T10:15:00Z"
+    },
+    {
+      "id": 2,
+      "action_type": "tier_upgrade",
+      "target_id": "3",
+      "details": "{\"from_tier\": \"pro\", \"to_tier\": \"enterprise\"}",
+      "created_at": "2026-09-15T08:05:00Z"
+    }
+  ]
+}

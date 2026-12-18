@@ -1,0 +1,135 @@
+[
+  {
+    "id": "ep-001",
+    "source": "hr_feed",
+    "valid_at": "2025-01-10T00:00:00Z",
+    "ingested_at": "2025-01-10T09:00:00Z",
+    "text": "Acme Corp HQ is in Austin. Acme Corp started on Starter plan."
+  },
+  {
+    "id": "ep-002",
+    "source": "hr_feed",
+    "valid_at": "2025-01-12T00:00:00Z",
+    "ingested_at": "2025-01-12T09:30:00Z",
+    "text": "Alice works in NYC. Alice joined the Platform Eng team. Alice serves as Senior Engineer. Alice reports to Carol."
+  },
+  {
+    "id": "ep-003",
+    "source": "skills_sync",
+    "valid_at": "2025-01-15T00:00:00Z",
+    "ingested_at": "2025-01-15T10:00:00Z",
+    "text": "Alice has skill Python. Alice has skill SQL. Alice works on Atlas."
+  },
+  {
+    "id": "ep-004",
+    "source": "hr_feed",
+    "valid_at": "2025-02-01T00:00:00Z",
+    "ingested_at": "2025-02-01T11:00:00Z",
+    "text": "Bob works in Austin. Bob joined the Platform Eng team. Bob serves as Data Engineer. Bob reports to Carol."
+  },
+  {
+    "id": "ep-005",
+    "source": "skills_sync",
+    "valid_at": "2025-02-10T00:00:00Z",
+    "ingested_at": "2025-02-10T14:00:00Z",
+    "text": "Bob has skill Python. Bob has skill Kubernetes. Bob works on Atlas."
+  },
+  {
+    "id": "ep-006",
+    "source": "hr_feed",
+    "valid_at": "2025-02-20T00:00:00Z",
+    "ingested_at": "2025-02-20T08:30:00Z",
+    "text": "Carol works in SF. Carol serves as VP of Engineering. Dan works in NYC. Dan joined the Infra team. Dan serves as Staff Engineer."
+  },
+  {
+    "id": "ep-007",
+    "source": "crm_webhook",
+    "valid_at": "2025-03-01T00:00:00Z",
+    "ingested_at": "2025-03-01T12:00:00Z",
+    "text": "Acme Corp upgraded to Pro plan."
+  },
+  {
+    "id": "ep-008",
+    "source": "project_sync",
+    "valid_at": "2025-03-15T00:00:00Z",
+    "ingested_at": "2025-03-15T15:00:00Z",
+    "text": "Alice has skill Graphiti. Alice joined Helios. Dan has skill Rust. Dan works on Beacon."
+  },
+  {
+    "id": "ep-009",
+    "source": "hr_feed",
+    "valid_at": "2025-04-10T00:00:00Z",
+    "ingested_at": "2025-04-10T09:45:00Z",
+    "text": "Alice was promoted to Staff Engineer. Alice joined the AI Memory team."
+  },
+  {
+    "id": "ep-010",
+    "source": "hr_feed",
+    "valid_at": "2025-05-01T00:00:00Z",
+    "ingested_at": "2025-05-01T10:15:00Z",
+    "text": "Alice transferred to SF office. Bob now reports to Alice."
+  },
+  {
+    "id": "ep-011",
+    "source": "project_sync",
+    "valid_at": "2025-05-20T00:00:00Z",
+    "ingested_at": "2025-05-20T16:00:00Z",
+    "text": "Alice left Atlas. Bob joined Helios."
+  },
+  {
+    "id": "ep-012",
+    "source": "hr_feed",
+    "valid_at": "2025-06-05T00:00:00Z",
+    "ingested_at": "2025-06-05T11:30:00Z",
+    "text": "Bob joined the AI Agents team. Bob was promoted to Senior Engineer."
+  },
+  {
+    "id": "ep-013",
+    "source": "crm_webhook",
+    "valid_at": "2025-07-01T00:00:00Z",
+    "ingested_at": "2025-07-01T09:00:00Z",
+    "text": "Acme Corp upgraded to Enterprise plan. Acme Corp relocated headquarters to Seattle."
+  },
+  {
+    "id": "ep-014",
+    "source": "audit_backfill",
+    "valid_at": "2025-04-01T00:00:00Z",
+    "ingested_at": "2025-07-20T14:00:00Z",
+    "text": "Audit backfill: Bob joined the SecOps team."
+  },
+  {
+    "id": "ep-015",
+    "source": "audit_backfill",
+    "valid_at": "2025-02-20T00:00:00Z",
+    "ingested_at": "2025-08-05T10:30:00Z",
+    "text": "Correction: Dan works in ATX."
+  },
+  {
+    "id": "ep-016",
+    "source": "crm_backfill",
+    "valid_at": "2024-11-01T00:00:00Z",
+    "ingested_at": "2025-08-18T11:00:00Z",
+    "text": "Audit backfill: Acme Corp started on Pilot plan."
+  },
+  {
+    "id": "ep-017",
+    "source": "hr_feed",
+    "valid_at": "2025-09-01T00:00:00Z",
+    "ingested_at": "2025-09-01T09:00:00Z",
+    "text": "Alice was promoted to Principal Architect. Alice works on Sentinel. Bob transferred to SF office. Bob left Atlas."
+  },
+  {
+    "id": "ep-018",
+    "source": "travel_log_backfill",
+    "valid_at": "2025-02-15T00:00:00Z",
+    "ingested_at": "2025-10-05T13:00:00Z",
+    "text": "Audit backfill: Bob transferred to SEA office."
+  },
+  {
+    "id": "ep-019",
+    "source": "project_sync",
+    "valid_at": "2025-10-15T00:00:00Z",
+    "ingested_at": "2025-10-15T10:00:00Z",
+    "text": "Dan joined the AI Memory team. Dan works on Sentinel. Alice has skill Rust."
+  }
+]

@@ -1,0 +1,8 @@
+title: "Build a Planner-Executor Decomposition Node"
+objective: "Implement create_plan() and execute_plan() to decompose complex multi-part user goals into ordered, role-assigned sub-tasks before acting."
+concept: "Plan-and-Execute workflows prevent agents from forgetting sub-goals on compound prompts by generating an explicit task checklist and tracking completion status."
+instructions:
+  - "Implement create_plan(query, planner_llm) returning a list of task dicts with id, goal, role, and status='pending'."
+  - "Implement execute_plan(tasks, role_runners) that executes each pending task via its assigned role runner and marks status='completed'."
+  - "Pass cumulative completed results into subsequent tasks so later agents can reference earlier findings."
+hint: "Parse planner_llm JSON {'tasks': [...]}, normalize status='pending', and pass context_summary to each role runner."

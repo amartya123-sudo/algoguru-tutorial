@@ -1,0 +1,34 @@
+id: lesson01
+
+title: Import Seq2Seq & NLP Libraries
+
+difficulty: Intermediate
+
+estimated_time: 3
+
+objective: >
+  Import the essential HuggingFace Transformers and PyTorch libraries used for Sequence-to-Sequence text summarization.
+
+concept: |
+  Text summarization is a Sequence-to-Sequence (Seq2Seq) problem:
+
+    • AutoTokenizer loads task-specific subword tokenizers (SentencePiece for T5).
+
+    • AutoModelForSeq2SeqLM provides encoder-decoder transformer architectures.
+
+    • pipeline is a high-level abstraction for quick out-of-the-box text inference.
+
+    • torch powers tensor representations and model execution.
+
+instructions:
+  - Import torch
+  - Import AutoTokenizer, AutoModelForSeq2SeqLM, and pipeline from transformers
+
+hint: |
+  import torch
+  from transformers import AutoTokenizer, AutoModelForSeq2SeqLM, pipeline
+
+success_message: >
+  Excellent! Seq2Seq NLP libraries imported successfully.
+
+next_lesson: lesson02

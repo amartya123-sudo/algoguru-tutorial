@@ -1,0 +1,4 @@
+Service: Production API Gateway
+Uptime SLA Target: 99.90% monthly uptime (maximum allowed error rate: 0.10%)
+Severity 1 (SEV-1): Triggered if error rate exceeds 0.10% OR P95 latency exceeds 500ms.
+Escalation Policy: Page on-call SRE lead and roll back the latest deployment immediately.

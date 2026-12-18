@@ -1,0 +1,8 @@
+title: "Parse & Validate Structured LLM Actions"
+objective: "Implement parse_agent_action() to extract and validate structured JSON tool calls or final answers from raw LLM responses."
+concept: "LLMs often wrap JSON in markdown code fences or emit malformed arguments. A strict action parser acts as a deterministic guardrail before any tool executes."
+instructions:
+  - "Strip optional ```json ... ``` markdown fences and parse JSON safely into a dictionary."
+  - "Validate that the payload contains either 'final_answer' or both 'action' and a dict 'action_input'."
+  - "Verify that requested 'action' names exist in allowed_tools and raise ActionParseError on invalid payloads."
+hint: "Use regex or string slicing to unwrap markdown fences, json.loads() to decode, and raise ActionParseError with a clear message when keys are missing."

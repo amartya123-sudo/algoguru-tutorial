@@ -1,0 +1,43 @@
+id: lesson02
+
+title: T5 Architecture & Configurations
+
+difficulty: Intermediate
+
+estimated_time: 5
+
+objective: >
+  Load T5-small configuration and model to inspect encoder layers, decoder layers, hidden dimensions, and parameter count.
+
+concept: |
+  Google's T5 (Text-to-Text Transfer Transformer) frames every NLP task as a text-in, text-out problem:
+
+    • Encoder: 6 Transformer encoder blocks with self-attention.
+
+    • Decoder: 6 Transformer decoder blocks with causal cross-attention.
+
+    • d_model: Hidden dimension size across all attention heads (512 for t5-small).
+
+    • Vocab Size: 32,128 SentencePiece subword tokens.
+
+instructions:
+  - Load config from 't5-small' using T5Config.from_pretrained
+  - Load model from 't5-small' using T5ForConditionalGeneration.from_pretrained
+  - Extract 'num_encoder_layers' from config.num_layers
+  - Extract 'num_decoder_layers' from config.num_decoder_layers
+  - Extract 'd_model' and 'vocab_size' from config
+  - Calculate total parameters in variable 'num_params'
+
+hint: |
+  config = T5Config.from_pretrained("t5-small")
+  model = T5ForConditionalGeneration.from_pretrained("t5-small")
+  num_encoder_layers = config.num_layers
+  num_decoder_layers = config.num_decoder_layers
+  d_model = config.d_model
+  vocab_size = config.vocab_size
+  num_params = sum(p.numel() for p in model.parameters())
+
+success_message: >
+  Great! T5 architecture and configurations inspected.
+
+next_lesson: lesson03

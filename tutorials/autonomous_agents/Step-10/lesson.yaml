@@ -1,0 +1,8 @@
+title: "Add a Critic Self-Reflection Guardrail"
+objective: "Implement reflect_on_answer() and verify_with_reflection() so a read-only Critic agent validates grounding against recorded tool observations."
+concept: "Self-reflection (Reflexion) reduces hallucinations by verifying that every claim and metric in a draft answer is supported by actual tool observations before replying to the user."
+instructions:
+  - "Implement reflect_on_answer(query, observations, draft_answer, critic_llm) returning {'approved': bool, 'feedback': str}."
+  - "Implement verify_with_reflection(...) that triggers up to max_reflections corrective re-drafts when approved is False."
+  - "Track reflection_attempts so the verification pass terminates cleanly."
+hint: "Send user_query, serialized observations, and draft_answer to critic_llm; if not approved, pass critic feedback to revise_fn(feedback)."

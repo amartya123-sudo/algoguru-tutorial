@@ -1,0 +1,48 @@
+id: lesson12
+
+title: Capstone: Complete Segmentation Pipeline
+
+difficulty: Intermediate
+
+estimated_time: 8
+
+objective: >
+  Build a clean, robust segment_image function that handles single image tensors and returns binary mask predictions.
+
+concept: |
+  A production-ready inference function encapsulates the full lifecycle:
+
+    • Dimension handling: Automatically adds batch dimension if a 3D (C, H, W) tensor is provided.
+
+    • Evaluation mode: Switches model to model.eval() and uses torch.no_grad().
+
+    • Sigmoid activation and thresholding to produce clean binary 0/1 masks.
+
+    • Return formats ready for downstream pipelines (mask overlays, area measurements).
+
+instructions:
+  - Implement function segment_image(model, image_tensor, threshold=0.5)
+  - Ensure 3D input tensor is unsqueezed to 4D batch tensor
+  - Compute probabilities with torch.sigmoid and threshold into binary mask
+  - Test function on test_img = torch.randn(3, 64, 64) storing in 'result'
+  - Squeeze result into 2D mask in variable 'result_squeezed'
+
+hint: |
+  def segment_image(model, image_tensor, threshold=0.5):
+      model.eval()
+      with torch.no_grad():
+          if image_tensor.dim() == 3:
+              image_tensor = image_tensor.unsqueeze(0)
+          logits = model(image_tensor)
+          probs = torch.sigmoid(logits)
+          binary_mask = (probs > threshold).float()
+      return binary_mask
+
+  test_img = torch.randn(3, 64, 64)
+  result = segment_image(model, test_img)
+  result_squeezed = result.squeeze()
+
+success_message: >
+  Congratulations! You completed the Medical Image Segmentation project.
+
+next_lesson: lesson13

@@ -1,0 +1,48 @@
+id: lesson03
+
+title: Custom Segmentation Dataset
+
+difficulty: Intermediate
+
+estimated_time: 6
+
+objective: >
+  Build a PyTorch Dataset class that pairs synthetic images with circular binary ground-truth masks.
+
+concept: |
+  Segmentation datasets return pairs of tensors: (image, mask).
+
+    • Images typically have shape (3, H, W) for RGB channels.
+
+    • Masks have shape (1, H, W) for single-channel binary ground-truth.
+
+    • PyTorch Dataset requires __len__ and __getitem__ methods.
+
+instructions:
+  - Define class SyntheticSegDataset inheriting from torch.utils.data.Dataset
+  - Implement __init__(self, num_samples=100, img_size=64)
+  - Implement __len__(self) returning self.num_samples
+  - Implement __getitem__(self, idx) returning (image, mask) as torch.FloatTensor
+  - Instantiate variable 'dataset' with num_samples=200 and img_size=64
+  - Extract 'sample_image' and 'sample_mask' from dataset[0]
+
+hint: |
+  class SyntheticSegDataset(Dataset):
+      def __init__(self, num_samples=100, img_size=64):
+          self.num_samples = num_samples
+          self.img_size = img_size
+      def __len__(self):
+          return self.num_samples
+      def __getitem__(self, idx):
+          image = torch.randn(3, self.img_size, self.img_size)
+          mask = torch.zeros(1, self.img_size, self.img_size)
+          cx, cy, r = self.img_size // 2, self.img_size // 2, self.img_size // 4
+          y, x = torch.meshgrid(torch.arange(self.img_size), torch.arange(self.img_size), indexing="ij")
+          circle = ((x - cx)**2 + (y - cy)**2) <= r**2
+          mask[0][circle] = 1.0
+          return image, mask
+
+success_message: >
+  Excellent! Custom segmentation dataset created.
+
+next_lesson: lesson04
